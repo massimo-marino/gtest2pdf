@@ -2,9 +2,9 @@
 
 A small C++20 command-line tool that reads the console output of a
 [GoogleTest](https://github.com/google/googletest) run and turns it into a
-one-page-or-more PDF report: a table of test name / result / time, followed
-by the total suite run time, a generation timestamp, and an optional
-free-text comment.
+one-page-or-more PDF-1.4 report: a title heading, a table of test name /
+result / time, the total suite run time, a generation timestamp, and an
+optional free-text comment.
 
 ---
 
@@ -12,22 +12,26 @@ free-text comment.
 
 Given a text file containing the stdout of a `gtest` binary run (or a file
 you've saved it to, e.g. `./my_tests > gtest.log`), `gtest2pdf` produces a
-PDF containing:
+PDF-1.4 containing:
 
-1. **A table**, one row per test, with these columns in this order:
-   | Test name | Test result | Test time |
+1. **A title heading**: `GoogleTest Report`, printed at the top of the first
+   page.
+2. **A table**, one row per test, with these columns in this order:
+   | Test Name | Test Result | Test Time |
    |---|---|---|
-   - **Test result** is normalized to either `OK` or `Failed`, and is
+   - **Test Result** is normalized to either `OK` or `Failed`, and is
      rendered in **green** for `OK` and **red** for `Failed`.
-2. **A summary line** below the table: `Total suite run time: <N ms>`.
-3. **A timestamp line**: `Generated on: <DD-MMM-YYYY HH:MM:SS>` (the moment
+3. **A summary line** below the table: `Total suite run time: <N ms>`.
+4. **A timestamp line**: `Googletest Report Generated on: <DD-MMM-YYYY HH:MM:SS>` (the moment
    the PDF was generated, not when the tests ran).
-4. **An optional comment**, printed as the last line, if one was supplied on
+5. **An optional comment**, printed as the last line, if one was supplied on
    the command line.
 
 The table automatically paginates (repeating the header row) if there are
 more tests than fit on one page, and long test names wrap onto multiple
-lines within their cell rather than overflowing into the next column.
+lines within their cell rather than overflowing into the next column. Text
+within each row — including multi-line wrapped names — is vertically
+centered using font-metrics-based baseline calculations for Helvetica.
 
 ### How it works (implementation details)
 
@@ -59,7 +63,7 @@ parts:
 
 2. **PDF generation (`PdfWriter`)**
    Rather than link against a third-party PDF library, `gtest2pdf` writes a
-   valid PDF file **by hand**, using only the [14 standard PDF
+   valid PDF-1.4 file **by hand**, using only the [14 standard PDF
    fonts](https://en.wikipedia.org/wiki/PostScript_fonts#Standard_fonts)
    (Helvetica / Helvetica-Bold), so it needs nothing beyond the C++
    standard library:
@@ -79,10 +83,15 @@ parts:
 
 3. **Layout (`generatePdfReport` + the `layout` namespace)**
    Column x-positions, margins, row height and font sizes are constants in
-   the `layout` namespace. The function walks the list of parsed tests,
-   emitting one table row per test:
+   the `layout` namespace. The function first draws the `GoogleTest Report`
+   title, then walks the list of parsed tests, emitting one table row per
+   test:
    - Test names longer than ~48 characters are wrapped onto multiple lines
      (`wrapText`), and the row height grows accordingly.
+   - Row text (name, result, time) is vertically centered within the row
+     using `centerBaselineOffset`, which accounts for Helvetica's
+     cap-height/descent metrics so labels don't look top- or
+     bottom-heavy within their cell.
    - Before drawing a row, it checks whether the row still fits above the
      bottom margin; if not, it closes the table grid on the current page,
      starts a new page, and redraws the header row.
@@ -178,6 +187,7 @@ make clean
 
 ```
 gtest2pdf <gtest_output_file> [output_pdf_file] [comment]
+gtest2pdf <gtest_output_file> [comment]
 ```
 
 - `<gtest_output_file>` — **required**. Path to a text file containing the
@@ -187,7 +197,7 @@ gtest2pdf <gtest_output_file> [output_pdf_file] [comment]
   output path is derived from the input file name (its extension is
   replaced with `.pdf`, or `.pdf` is appended if it has no extension).
 - `[comment]` — **optional**. A free-text string printed as the last line
-  of the report, after the "Generated on" line. If exactly one extra
+  of the report, after the "Googletest Report Generated on" line. If exactly one extra
   argument is given and it does **not** look like a `.pdf` path, it's
   treated as the comment.
 
@@ -261,14 +271,16 @@ Running `gtest2pdf` on a log containing a mix of passing and failing tests
 produces a report like this:
 
 ```
-Test name                             Test result   Test time
+GoogleTest Report
+
+Test Name                             Test Result   Test Time
 MathTest.Addition                     OK             0 ms
 MathTest.Subtraction                  OK             1 ms
 MathTest.DivisionByZero               Failed         2 ms
 MathTest.Multiplication               OK             1 ms
 
 Total suite run time: 4 ms
-Generated on: 18-Jul-2026 17:44:47
+Googletest Report Generated on: 18-Jul-2026 17:44:47
 color check
 ```
 

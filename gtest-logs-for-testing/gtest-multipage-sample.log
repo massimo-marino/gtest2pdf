@@ -1,0 +1,503 @@
+[==========] Running 106 tests from 13 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from MathTest
+[ RUN      ] MathTest.Addition
+[       OK ] MathTest.Addition (1 ms)
+[----------] 1 test from MathTest (1 ms total)
+
+[----------] 1 test from MathTest
+[ RUN      ] MathTest.Subtraction
+[       OK ] MathTest.Subtraction (15 ms)
+[----------] 1 test from MathTest (15 ms total)
+
+[----------] 1 test from MathTest
+[ RUN      ] MathTest.Multiplication
+[       OK ] MathTest.Multiplication (6 ms)
+[----------] 1 test from MathTest (6 ms total)
+
+[----------] 1 test from MathTest
+[ RUN      ] MathTest.Division
+[       OK ] MathTest.Division (34 ms)
+[----------] 1 test from MathTest (34 ms total)
+
+[----------] 1 test from MathTest
+[ RUN      ] MathTest.Modulo
+/src/tests/mathtest_test.cc:26: Failure
+Expected equality of these values:
+  actual
+    Which is: 3
+  expected
+    Which is: 11
+[  FAILED  ] MathTest.Modulo (27 ms)
+[----------] 1 test from MathTest (27 ms total)
+
+[----------] 1 test from MathTest
+[ RUN      ] MathTest.Exponent
+[       OK ] MathTest.Exponent (32 ms)
+[----------] 1 test from MathTest (32 ms total)
+
+[----------] 1 test from MathTest
+[ RUN      ] MathTest.SquareRoot
+[       OK ] MathTest.SquareRoot (35 ms)
+[----------] 1 test from MathTest (35 ms total)
+
+[----------] 1 test from MathTest
+[ RUN      ] MathTest.AbsoluteValue
+[       OK ] MathTest.AbsoluteValue (41 ms)
+[----------] 1 test from MathTest (41 ms total)
+
+[----------] 1 test from StringTest
+[ RUN      ] StringTest.Concatenation
+[       OK ] StringTest.Concatenation (26 ms)
+[----------] 1 test from StringTest (26 ms total)
+
+[----------] 1 test from StringTest
+[ RUN      ] StringTest.Substring
+[       OK ] StringTest.Substring (37 ms)
+[----------] 1 test from StringTest (37 ms total)
+
+[----------] 1 test from StringTest
+[ RUN      ] StringTest.Split
+[       OK ] StringTest.Split (0 ms)
+[----------] 1 test from StringTest (0 ms total)
+
+[----------] 1 test from StringTest
+[ RUN      ] StringTest.Trim
+[       OK ] StringTest.Trim (10 ms)
+[----------] 1 test from StringTest (10 ms total)
+
+[----------] 1 test from StringTest
+[ RUN      ] StringTest.ToUpper
+[       OK ] StringTest.ToUpper (21 ms)
+[----------] 1 test from StringTest (21 ms total)
+
+[----------] 1 test from StringTest
+[ RUN      ] StringTest.ToLower
+[       OK ] StringTest.ToLower (13 ms)
+[----------] 1 test from StringTest (13 ms total)
+
+[----------] 1 test from StringTest
+[ RUN      ] StringTest.Replace
+[       OK ] StringTest.Replace (21 ms)
+[----------] 1 test from StringTest (21 ms total)
+
+[----------] 1 test from StringTest
+[ RUN      ] StringTest.Find
+/src/tests/stringtest_test.cc:59: Failure
+Expected equality of these values:
+  actual
+    Which is: 45
+  expected
+    Which is: 44
+[  FAILED  ] StringTest.Find (24 ms)
+[----------] 1 test from StringTest (24 ms total)
+
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.PushBack
+[       OK ] VectorTest.PushBack (2 ms)
+[----------] 1 test from VectorTest (2 ms total)
+
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.PopBack
+[       OK ] VectorTest.PopBack (34 ms)
+[----------] 1 test from VectorTest (34 ms total)
+
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.Insert
+[       OK ] VectorTest.Insert (24 ms)
+[----------] 1 test from VectorTest (24 ms total)
+
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.Erase
+/src/tests/vectortest_test.cc:331: Failure
+Expected equality of these values:
+  actual
+    Which is: 79
+  expected
+    Which is: 46
+[  FAILED  ] VectorTest.Erase (18 ms)
+[----------] 1 test from VectorTest (18 ms total)
+
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.Resize
+[       OK ] VectorTest.Resize (45 ms)
+[----------] 1 test from VectorTest (45 ms total)
+
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.Reserve
+/src/tests/vectortest_test.cc:126: Failure
+Expected equality of these values:
+  actual
+    Which is: 98
+  expected
+    Which is: 37
+[  FAILED  ] VectorTest.Reserve (42 ms)
+[----------] 1 test from VectorTest (42 ms total)
+
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.Clear
+[       OK ] VectorTest.Clear (14 ms)
+[----------] 1 test from VectorTest (14 ms total)
+
+[----------] 1 test from VectorTest
+[ RUN      ] VectorTest.Iterator
+[       OK ] VectorTest.Iterator (24 ms)
+[----------] 1 test from VectorTest (24 ms total)
+
+[----------] 1 test from MapTest
+[ RUN      ] MapTest.Insert
+[       OK ] MapTest.Insert (40 ms)
+[----------] 1 test from MapTest (40 ms total)
+
+[----------] 1 test from MapTest
+[ RUN      ] MapTest.Find
+[       OK ] MapTest.Find (10 ms)
+[----------] 1 test from MapTest (10 ms total)
+
+[----------] 1 test from MapTest
+[ RUN      ] MapTest.Erase
+[       OK ] MapTest.Erase (13 ms)
+[----------] 1 test from MapTest (13 ms total)
+
+[----------] 1 test from MapTest
+[ RUN      ] MapTest.Count
+[       OK ] MapTest.Count (44 ms)
+[----------] 1 test from MapTest (44 ms total)
+
+[----------] 1 test from MapTest
+[ RUN      ] MapTest.Iterate
+[       OK ] MapTest.Iterate (41 ms)
+[----------] 1 test from MapTest (41 ms total)
+
+[----------] 1 test from MapTest
+[ RUN      ] MapTest.Emplace
+/src/tests/maptest_test.cc:97: Failure
+Expected equality of these values:
+  actual
+    Which is: 68
+  expected
+    Which is: 93
+[  FAILED  ] MapTest.Emplace (40 ms)
+[----------] 1 test from MapTest (40 ms total)
+
+[----------] 1 test from MapTest
+[ RUN      ] MapTest.AtThrows
+[       OK ] MapTest.AtThrows (29 ms)
+[----------] 1 test from MapTest (29 ms total)
+
+[----------] 1 test from MapTest
+[ RUN      ] MapTest.OperatorBracket
+[       OK ] MapTest.OperatorBracket (40 ms)
+[----------] 1 test from MapTest (40 ms total)
+
+[----------] 1 test from FileSystemTest
+[ RUN      ] FileSystemTest.CreateDirectory
+[       OK ] FileSystemTest.CreateDirectory (14 ms)
+[----------] 1 test from FileSystemTest (14 ms total)
+
+[----------] 1 test from FileSystemTest
+[ RUN      ] FileSystemTest.RemoveDirectory
+[       OK ] FileSystemTest.RemoveDirectory (3 ms)
+[----------] 1 test from FileSystemTest (3 ms total)
+
+[----------] 1 test from FileSystemTest
+[ RUN      ] FileSystemTest.CopyFile
+[       OK ] FileSystemTest.CopyFile (2 ms)
+[----------] 1 test from FileSystemTest (2 ms total)
+
+[----------] 1 test from FileSystemTest
+[ RUN      ] FileSystemTest.MoveFile
+[       OK ] FileSystemTest.MoveFile (25 ms)
+[----------] 1 test from FileSystemTest (25 ms total)
+
+[----------] 1 test from FileSystemTest
+[ RUN      ] FileSystemTest.ReadFile
+[       OK ] FileSystemTest.ReadFile (13 ms)
+[----------] 1 test from FileSystemTest (13 ms total)
+
+[----------] 1 test from FileSystemTest
+[ RUN      ] FileSystemTest.WriteFile
+[       OK ] FileSystemTest.WriteFile (36 ms)
+[----------] 1 test from FileSystemTest (36 ms total)
+
+[----------] 1 test from FileSystemTest
+[ RUN      ] FileSystemTest.FileExists
+[       OK ] FileSystemTest.FileExists (20 ms)
+[----------] 1 test from FileSystemTest (20 ms total)
+
+[----------] 1 test from FileSystemTest
+[ RUN      ] FileSystemTest.FileSize
+[       OK ] FileSystemTest.FileSize (31 ms)
+[----------] 1 test from FileSystemTest (31 ms total)
+
+[----------] 1 test from NetworkTest
+[ RUN      ] NetworkTest.ConnectTimeout
+[       OK ] NetworkTest.ConnectTimeout (41 ms)
+[----------] 1 test from NetworkTest (41 ms total)
+
+[----------] 1 test from NetworkTest
+[ RUN      ] NetworkTest.SendReceive
+[       OK ] NetworkTest.SendReceive (16 ms)
+[----------] 1 test from NetworkTest (16 ms total)
+
+[----------] 1 test from NetworkTest
+[ RUN      ] NetworkTest.DnsResolution
+[       OK ] NetworkTest.DnsResolution (35 ms)
+[----------] 1 test from NetworkTest (35 ms total)
+
+[----------] 1 test from NetworkTest
+[ RUN      ] NetworkTest.TlsHandshake
+[       OK ] NetworkTest.TlsHandshake (37 ms)
+[----------] 1 test from NetworkTest (37 ms total)
+
+[----------] 1 test from NetworkTest
+[ RUN      ] NetworkTest.Reconnect
+[       OK ] NetworkTest.Reconnect (37 ms)
+[----------] 1 test from NetworkTest (37 ms total)
+
+[----------] 1 test from NetworkTest
+[ RUN      ] NetworkTest.PacketLoss
+[       OK ] NetworkTest.PacketLoss (14 ms)
+[----------] 1 test from NetworkTest (14 ms total)
+
+[----------] 1 test from NetworkTest
+[ RUN      ] NetworkTest.Bandwidth
+[       OK ] NetworkTest.Bandwidth (8 ms)
+[----------] 1 test from NetworkTest (8 ms total)
+
+[----------] 1 test from NetworkTest
+[ RUN      ] NetworkTest.Latency
+[       OK ] NetworkTest.Latency (5 ms)
+[----------] 1 test from NetworkTest (5 ms total)
+
+[----------] 1 test from JsonParserTest
+[ RUN      ] JsonParserTest.ParseObject
+[       OK ] JsonParserTest.ParseObject (7 ms)
+[----------] 1 test from JsonParserTest (7 ms total)
+
+[----------] 1 test from JsonParserTest
+[ RUN      ] JsonParserTest.ParseArray
+[       OK ] JsonParserTest.ParseArray (10 ms)
+[----------] 1 test from JsonParserTest (10 ms total)
+
+[----------] 1 test from JsonParserTest
+[ RUN      ] JsonParserTest.ParseNumber
+[       OK ] JsonParserTest.ParseNumber (27 ms)
+[----------] 1 test from JsonParserTest (27 ms total)
+
+[----------] 1 test from JsonParserTest
+[ RUN      ] JsonParserTest.ParseString
+[       OK ] JsonParserTest.ParseString (24 ms)
+[----------] 1 test from JsonParserTest (24 ms total)
+
+[----------] 1 test from JsonParserTest
+[ RUN      ] JsonParserTest.ParseBoolean
+[       OK ] JsonParserTest.ParseBoolean (29 ms)
+[----------] 1 test from JsonParserTest (29 ms total)
+
+[----------] 1 test from JsonParserTest
+[ RUN      ] JsonParserTest.ParseNull
+[       OK ] JsonParserTest.ParseNull (35 ms)
+[----------] 1 test from JsonParserTest (35 ms total)
+
+[----------] 1 test from JsonParserTest
+[ RUN      ] JsonParserTest.NestedObjects
+[       OK ] JsonParserTest.NestedObjects (0 ms)
+[----------] 1 test from JsonParserTest (0 ms total)
+
+[----------] 1 test from JsonParserTest
+[ RUN      ] JsonParserTest.MalformedInput
+[       OK ] JsonParserTest.MalformedInput (7 ms)
+[----------] 1 test from JsonParserTest (7 ms total)
+
+[----------] 1 test from ThreadPoolTest
+[ RUN      ] ThreadPoolTest.SubmitTask
+[       OK ] ThreadPoolTest.SubmitTask (34 ms)
+[----------] 1 test from ThreadPoolTest (34 ms total)
+
+[----------] 1 test from ThreadPoolTest
+[ RUN      ] ThreadPoolTest.ShutdownGraceful
+[       OK ] ThreadPoolTest.ShutdownGraceful (41 ms)
+[----------] 1 test from ThreadPoolTest (41 ms total)
+
+[----------] 1 test from ThreadPoolTest
+[ RUN      ] ThreadPoolTest.ShutdownImmediate
+[       OK ] ThreadPoolTest.ShutdownImmediate (18 ms)
+[----------] 1 test from ThreadPoolTest (18 ms total)
+
+[----------] 1 test from ThreadPoolTest
+[ RUN      ] ThreadPoolTest.QueueOverflow
+[       OK ] ThreadPoolTest.QueueOverflow (29 ms)
+[----------] 1 test from ThreadPoolTest (29 ms total)
+
+[----------] 1 test from ThreadPoolTest
+[ RUN      ] ThreadPoolTest.WorkerException
+/src/tests/threadpooltest_test.cc:266: Failure
+Expected equality of these values:
+  actual
+    Which is: 97
+  expected
+    Which is: 22
+[  FAILED  ] ThreadPoolTest.WorkerException (16 ms)
+[----------] 1 test from ThreadPoolTest (16 ms total)
+
+[----------] 1 test from ThreadPoolTest
+[ RUN      ] ThreadPoolTest.PriorityOrder
+[       OK ] ThreadPoolTest.PriorityOrder (6 ms)
+[----------] 1 test from ThreadPoolTest (6 ms total)
+
+[----------] 1 test from ThreadPoolTest
+[ RUN      ] ThreadPoolTest.ResizePool
+[       OK ] ThreadPoolTest.ResizePool (19 ms)
+[----------] 1 test from ThreadPoolTest (19 ms total)
+
+[----------] 1 test from ThreadPoolTest
+[ RUN      ] ThreadPoolTest.IdleTimeout
+[       OK ] ThreadPoolTest.IdleTimeout (32 ms)
+[----------] 1 test from ThreadPoolTest (32 ms total)
+
+[----------] 1 test from SerializationTest
+[ RUN      ] SerializationTest.RoundTripInt
+[       OK ] SerializationTest.RoundTripInt (9 ms)
+[----------] 1 test from SerializationTest (9 ms total)
+
+[----------] 1 test from SerializationTest
+[ RUN      ] SerializationTest.RoundTripFloat
+[       OK ] SerializationTest.RoundTripFloat (10 ms)
+[----------] 1 test from SerializationTest (10 ms total)
+
+[----------] 1 test from SerializationTest
+[ RUN      ] SerializationTest.RoundTripString
+[       OK ] SerializationTest.RoundTripString (33 ms)
+[----------] 1 test from SerializationTest (33 ms total)
+
+[----------] 1 test from SerializationTest
+[ RUN      ] SerializationTest.RoundTripVector
+[       OK ] SerializationTest.RoundTripVector (38 ms)
+[----------] 1 test from SerializationTest (38 ms total)
+
+[----------] 1 test from SerializationTest
+[ RUN      ] SerializationTest.RoundTripMap
+[       OK ] SerializationTest.RoundTripMap (1 ms)
+[----------] 1 test from SerializationTest (1 ms total)
+
+[----------] 1 test from SerializationTest
+[ RUN      ] SerializationTest.VersionMismatch
+/src/tests/serializationtest_test.cc:167: Failure
+Expected equality of these values:
+  actual
+    Which is: 30
+  expected
+    Which is: 7
+[  FAILED  ] SerializationTest.VersionMismatch (23 ms)
+[----------] 1 test from SerializationTest (23 ms total)
+
+[----------] 1 test from SerializationTest
+[ RUN      ] SerializationTest.CorruptedStream
+[       OK ] SerializationTest.CorruptedStream (36 ms)
+[----------] 1 test from SerializationTest (36 ms total)
+
+[----------] 1 test from SerializationTest
+[ RUN      ] SerializationTest.EmptyPayload
+[       OK ] SerializationTest.EmptyPayload (5 ms)
+[----------] 1 test from SerializationTest (5 ms total)
+
+[----------] 1 test from ConfigLoaderTest
+[ RUN      ] ConfigLoaderTest.LoadValidFile
+[       OK ] ConfigLoaderTest.LoadValidFile (4 ms)
+[----------] 1 test from ConfigLoaderTest (4 ms total)
+
+[----------] 1 test from ConfigLoaderTest
+[ RUN      ] ConfigLoaderTest.LoadMissingFile
+[       OK ] ConfigLoaderTest.LoadMissingFile (34 ms)
+[----------] 1 test from ConfigLoaderTest (34 ms total)
+
+[----------] 1 test from ConfigLoaderTest
+[ RUN      ] ConfigLoaderTest.LoadMalformedYaml
+[       OK ] ConfigLoaderTest.LoadMalformedYaml (8 ms)
+[----------] 1 test from ConfigLoaderTest (8 ms total)
+
+[----------] 1 test from ConfigLoaderTest
+[ RUN      ] ConfigLoaderTest.OverrideFromEnv
+[       OK ] ConfigLoaderTest.OverrideFromEnv (35 ms)
+[----------] 1 test from ConfigLoaderTest (35 ms total)
+
+[----------] 1 test from ConfigLoaderTest
+[ RUN      ] ConfigLoaderTest.DefaultValues
+[       OK ] ConfigLoaderTest.DefaultValues (33 ms)
+[----------] 1 test from ConfigLoaderTest (33 ms total)
+
+[----------] 1 test from ConfigLoaderTest
+[ RUN      ] ConfigLoaderTest.NestedSections
+[       OK ] ConfigLoaderTest.NestedSections (27 ms)
+[----------] 1 test from ConfigLoaderTest (27 ms total)
+
+[----------] 1 test from ConfigLoaderTest
+[ RUN      ] ConfigLoaderTest.CommentsIgnored
+[       OK ] ConfigLoaderTest.CommentsIgnored (34 ms)
+[----------] 1 test from ConfigLoaderTest (34 ms total)
+
+[----------] 1 test from ConfigLoaderTest
+[ RUN      ] ConfigLoaderTest.DuplicateKeys
+[       OK ] ConfigLoaderTest.DuplicateKeys (44 ms)
+[----------] 1 test from ConfigLoaderTest (44 ms total)
+
+[----------] 1 test from MathTest
+[ RUN      ] MathTest.DivisionByZero
+/src/tests/mathtest_test.cc:375: Failure
+Expected equality of these values:
+  actual
+    Which is: 39
+  expected
+    Which is: 51
+[  FAILED  ] MathTest.DivisionByZero (12 ms)
+[----------] 1 test from MathTest (12 ms total)
+
+[----------] 1 test from NetworkTest
+[ RUN      ] NetworkTest.ConnectionRefused
+/src/tests/networktest_test.cc:342: Failure
+Expected equality of these values:
+  actual
+    Which is: 47
+  expected
+    Which is: 56
+[  FAILED  ] NetworkTest.ConnectionRefused (42 ms)
+[----------] 1 test from NetworkTest (42 ms total)
+
+[----------] 1 test from IntegrationTest
+[ RUN      ] IntegrationTest.VeryLongTestNameThatExceedsTheFortyEightCharacterWrapThresholdForColumnLayout
+[       OK ] IntegrationTest.VeryLongTestNameThatExceedsTheFortyEightCharacterWrapThresholdForColumnLayout (28 ms)
+[----------] 1 test from IntegrationTest (28 ms total)
+
+[----------] 1 test from IntegrationTest
+[ RUN      ] IntegrationTest.AnotherExtremelyLongDescriptiveTestNameUsedPurelyToVerifyMultiLineWrappingBehavior
+[       OK ] IntegrationTest.AnotherExtremelyLongDescriptiveTestNameUsedPurelyToVerifyMultiLineWrappingBehavior (14 ms)
+[----------] 1 test from IntegrationTest (14 ms total)
+
+[----------] 1 test from EndToEndTest
+[ RUN      ] EndToEndTest.FullPipelineFromIngestionThroughTransformationToFinalOutputValidationCheck
+/src/tests/endtoendtest_test.cc:311: Failure
+Expected equality of these values:
+  actual
+    Which is: 70
+  expected
+    Which is: 29
+[  FAILED  ] EndToEndTest.FullPipelineFromIngestionThroughTransformationToFinalOutputValidationCheck (1 ms)
+[----------] 1 test from EndToEndTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 85 tests from 13 test suites ran. (1945 ms total)
+[  PASSED  ] 75 tests.
+[  FAILED  ] 10 tests, listed below:
+[  FAILED  ] MathTest.Modulo
+[  FAILED  ] StringTest.Find
+[  FAILED  ] VectorTest.Erase
+[  FAILED  ] VectorTest.Reserve
+[  FAILED  ] MapTest.Emplace
+[  FAILED  ] ThreadPoolTest.WorkerException
+[  FAILED  ] SerializationTest.VersionMismatch
+[  FAILED  ] MathTest.DivisionByZero
+[  FAILED  ] NetworkTest.ConnectionRefused
+[  FAILED  ] EndToEndTest.FullPipelineFromIngestionThroughTransformationToFinalOutputValidationCheck
+
+ 10 FAILED TESTS

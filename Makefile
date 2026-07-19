@@ -12,7 +12,7 @@ TARGET      := gtest2pdf
 SRC         := main.cpp
 CXX         := g++
 CXXSTD      := -std=c++20
-CXXFLAGS    ?= -O2 -Wall -Wextra -Wpedantic
+CXXFLAGS    ?= -O2 -Wall -Wextra -Wpedantic -march=native
 LDFLAGS     ?=
 
 # Default install location for locally-built binaries on Ubuntu.

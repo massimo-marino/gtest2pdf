@@ -241,6 +241,13 @@ constexpr double kColName = kMarginLeft;
 constexpr double kColResult = kMarginLeft + 300.0;
 constexpr double kColTime = kMarginLeft + 400.0;
 constexpr double kColEnd = kMarginLeft + 500.0;
+
+// x-positions of the table's vertical grid lines. Each sits a few points to
+// the left of its column's text (so the text isn't flush against the rule).
+constexpr double kGridLeft = kColName - 4.0;
+constexpr double kGridBeforeResult = kColResult - 8.0;
+constexpr double kGridBeforeTime = kColTime - 8.0;
+constexpr double kGridRight = kColEnd;
 } // namespace layout
 
 static std::string currentTimestamp() {
@@ -253,13 +260,29 @@ static std::string currentTimestamp() {
     return std::string(buf);
 }
 
-// Draws the table header at the given y, returns the y below the header rule.
-static double drawTableHeader(PdfWriter &pdf, double y) {
+// Computes how far below a row's top y-coordinate a text baseline must sit
+// to be vertically centered inside that row (height rowHeight).
+//
+// A baseline doesn't sit at a glyph's visual center: it sits capHeight above
+// the bottom of a descender. The offset from baseline to visual center is
+// therefore (capHeight - descent) / 2. Helvetica and Helvetica-Bold (the
+// only fonts this program uses - see F1/F2 above) share the same published
+// Adobe AFM metrics: capHeight = 718/1000 em, descent = 207/1000 em.
+static double centerBaselineOffset(double rowHeight, double fontSize) {
+    constexpr double kHelveticaCapHeight = 0.718;
+    constexpr double kHelveticaDescent = 0.207;
+    constexpr double kBaselineToVisualCenter =
+        (kHelveticaCapHeight - kHelveticaDescent) / 2.0;
+    return rowHeight / 2.0 + kBaselineToVisualCenter * fontSize;
+}
+
+// Draws the table header (column titles) at the given row-top y.
+static void drawTableHeader(PdfWriter &pdf, double y) {
     using namespace layout;
-    pdf.drawText(kColName, y - 13, kHeaderFontSize, "F2", "Test name");
-    pdf.drawText(kColResult, y - 13, kHeaderFontSize, "F2", "Test result");
-    pdf.drawText(kColTime, y - 13, kHeaderFontSize, "F2", "Test time");
-    return y;
+    double textY = y - centerBaselineOffset(kRowHeight, kHeaderFontSize);
+    pdf.drawText(kColName, textY, kHeaderFontSize, "F2", "Test Name");
+    pdf.drawText(kColResult, textY, kHeaderFontSize, "F2", "Test Result");
+    pdf.drawText(kColTime, textY, kHeaderFontSize, "F2", "Test Time");
 }
 
 // Wraps text to fit within maxChars per line (simple char-count wrap).
@@ -293,65 +316,70 @@ static void generatePdfReport(const std::string &outputPath,
     pdf.drawText(kMarginLeft, y, kTitleFontSize, "F2", "GoogleTest Report");
     y -= 30.0;
 
-    double tableTop = y;
-    drawTableHeader(pdf, y);
-    y -= kRowHeight;
-    double headerBottomY = y + 4.0; // line just under header text
-
+    double tableTop = 0.0;
     std::vector<double> hLines; // horizontal rule y-positions on current page
-    hLines.push_back(tableTop + 4.0);
-    hLines.push_back(headerBottomY);
+
+    // Draws the header at startY and sets up tableTop / y / hLines for the
+    // rows that follow. Used both for the first page (startY = below the
+    // title) and for every subsequent page created by a row overflowing
+    // (startY = pageTop, since those pages have no title).
+    auto startTablePage = [&](double startY) {
+        y = startY;
+        tableTop = y;
+        drawTableHeader(pdf, y);
+        y -= kRowHeight;
+        hLines = {tableTop, y};
+    };
+
+    startTablePage(y);
 
     auto closeTableGridForPage = [&](double bottomY) {
         // Vertical lines spanning from tableTop down to bottomY.
-        pdf.drawLine(kColName - 4, tableTop + 4, kColName - 4, bottomY);
-        pdf.drawLine(kColResult - 8, tableTop + 4, kColResult - 8, bottomY);
-        pdf.drawLine(kColTime - 8, tableTop + 4, kColTime - 8, bottomY);
-        pdf.drawLine(kColEnd, tableTop + 4, kColEnd, bottomY);
+        pdf.drawLine(kGridLeft, tableTop, kGridLeft, bottomY);
+        pdf.drawLine(kGridBeforeResult, tableTop, kGridBeforeResult, bottomY);
+        pdf.drawLine(kGridBeforeTime, tableTop, kGridBeforeTime, bottomY);
+        pdf.drawLine(kGridRight, tableTop, kGridRight, bottomY);
         // Horizontal lines.
         for (double hy : hLines) {
-            pdf.drawLine(kColName - 4, hy, kColEnd, hy);
+            pdf.drawLine(kGridLeft, hy, kGridRight, hy);
         }
     };
 
     for (const auto &t : suite.tests) {
         // Estimate wrapped lines needed for the name column (~48 chars fit).
         auto nameLines = wrapText(t.name, 48);
-        double rowHeight = kRowHeight * std::max<size_t>(1, nameLines.size());
+        double rowHeight = kRowHeight * nameLines.size();
 
         if (y - rowHeight < pageBottom) {
             // Close current page's table grid, start a new page.
-            closeTableGridForPage(y + 4.0);
+            closeTableGridForPage(y);
             pdf.beginPage();
-            y = pageTop;
-            tableTop = y;
-            drawTableHeader(pdf, y);
-            y -= kRowHeight;
-            hLines.clear();
-            hLines.push_back(tableTop + 4.0);
-            hLines.push_back(y + 4.0);
+            startTablePage(pageTop);
         }
 
-        double rowTextY = y - 12.0;
+        double nameTextY = y - centerBaselineOffset(kRowHeight, kRowFontSize);
         for (size_t i = 0; i < nameLines.size(); ++i) {
-            pdf.drawText(kColName, rowTextY - static_cast<double>(i) * kRowHeight,
+            pdf.drawText(kColName, nameTextY - static_cast<double>(i) * kRowHeight,
                          kRowFontSize, "F1", nameLines[i]);
         }
+        // Vertically center single-line entries (Result, Time) within the
+        // full row height, which may span multiple wrapped name lines.
+        double centerTextY = y - centerBaselineOffset(rowHeight, kRowFontSize);
         // Color the result: green for OK, red for Failed.
         if (t.result == "OK") {
-            pdf.drawText(kColResult, rowTextY, kRowFontSize, "F1", t.result,
+            pdf.drawText(kColResult, centerTextY, kRowFontSize, "F1", t.result,
                          0.0, 0.55, 0.0);
         } else {
-            pdf.drawText(kColResult, rowTextY, kRowFontSize, "F1", t.result,
+            pdf.drawText(kColResult, centerTextY, kRowFontSize, "F1", t.result,
                          0.75, 0.0, 0.0);
         }
-        pdf.drawText(kColTime, rowTextY, kRowFontSize, "F1", t.time_ms);
+        pdf.drawText(kColTime, centerTextY, kRowFontSize, "F1", t.time_ms);
 
         y -= rowHeight;
-        hLines.push_back(y + 4.0);
+        hLines.push_back(y);
     }
 
-    closeTableGridForPage(y + 4.0);
+    closeTableGridForPage(y);
 
     // Footer: total time + generation timestamp.
     if (y - 30.0 < pageBottom) {
@@ -366,7 +394,7 @@ static void generatePdfReport(const std::string &outputPath,
     pdf.drawText(kMarginLeft, y, kRowFontSize + 1, "F2", totalTimeLine);
     y -= 16.0;
 
-    std::string generatedLine = "Generated on: " + currentTimestamp();
+    std::string generatedLine = "Googletest Report Generated on: " + currentTimestamp();
     pdf.drawText(kMarginLeft, y, kRowFontSize + 1, "F2", generatedLine);
     y -= 16.0;
 
