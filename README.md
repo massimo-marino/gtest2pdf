@@ -1,288 +1,225 @@
 # gtest2pdf
 
-A small C++20 command-line tool that reads the console output of a
-[GoogleTest](https://github.com/google/googletest) run and turns it into a
-one-page-or-more PDF-1.4 report: a title heading, a table of test name /
-result / time, the total suite run time, a generation timestamp, and an
-optional free-text comment.
+`gtest2pdf` is a small C++26 command-line tool that reads the console output of a
+[GoogleTest](https://github.com/google/googletest) run and writes a **PDF 1.4** report with one
+table row per test: its name, its result (`OK` in green, `Failed` in red, `Skipped` in blue) and the
+time it took. It has no runtime dependencies beyond the C++ standard library, and it targets
+**Linux, Ubuntu 24.04 or later** only.
 
----
-
-## 1. What it does
-
-Given a text file containing the stdout of a `gtest` binary run (or a file
-you've saved it to, e.g. `./my_tests > gtest.log`), `gtest2pdf` produces a
-PDF-1.4 containing:
-
-1. **A title heading**: `GoogleTest Report`, printed at the top of the first
-   page.
-2. **A table**, one row per test, with these columns in this order:
-   | Test Name | Test Result | Test Time |
-   |---|---|---|
-   - **Test Result** is normalized to either `OK` or `Failed`, and is
-     rendered in **green** for `OK` and **red** for `Failed`.
-3. **A summary line** below the table: `Total suite run time: <N ms>`.
-4. **A timestamp line**: `Googletest Report Generated on: <DD-MMM-YYYY HH:MM:SS>` (the moment
-   the PDF was generated, not when the tests ran).
-5. **An optional comment**, printed as the last line, if one was supplied on
-   the command line.
-
-The table automatically paginates (repeating the header row) if there are
-more tests than fit on one page, and long test names wrap onto multiple
-lines within their cell rather than overflowing into the next column. Text
-within each row — including multi-line wrapped names — is vertically
-centered using font-metrics-based baseline calculations for Helvetica.
-
-### How it works (implementation details)
-
-The whole program lives in a single file, `main.cpp`, organized in four
-parts:
-
-1. **Parsing (`parseGtestOutput`)**
-   GoogleTest prints one line per finished test in the form:
-   ```
-   [       OK ] Suite.TestName (3 ms)
-   [  FAILED  ] Suite.TestName (1 ms)
-   ```
-   and a final summary line:
-   ```
-   [==========] 12 tests from 3 test suites ran. (57 ms total)
-   ```
-   Two regular expressions (`std::regex`) pick these out:
-   - `resultLineRe` matches `OK`/`FAILED` lines **that include a `(N ms)`
-     suffix**. This is deliberate: GoogleTest also re-prints failed test
-     names in its end-of-run summary (`[  FAILED  ] Suite.TestName`,
-     *without* a time), and that summary line must **not** be counted as a
-     second result — only lines with timing info are real per-test results.
-   - `totalLineRe` extracts the total suite time from the `[==========] ...
-     ran. (N ms total)` line.
-   The parser is line-oriented and tolerant: it ignores every line it
-   doesn't recognize (test suite banners, `[ RUN ]` lines, stray output your
-   tests may print to stdout, etc.), so you can safely feed it the full,
-   unfiltered console output of a test run.
-
-2. **PDF generation (`PdfWriter`)**
-   Rather than link against a third-party PDF library, `gtest2pdf` writes a
-   valid PDF-1.4 file **by hand**, using only the [14 standard PDF
-   fonts](https://en.wikipedia.org/wiki/PostScript_fonts#Standard_fonts)
-   (Helvetica / Helvetica-Bold), so it needs nothing beyond the C++
-   standard library:
-   - `drawText(x, y, size, font, text, r, g, b)` emits a `BT ... Tj ET` text
-     block into the current page's content stream, optionally preceded by an
-     `r g b rg` fill-color operator (used for the green/red result text).
-   - `drawLine(x1, y1, x2, y2, width)` emits a `m ... l S` stroke for the
-     table's grid lines.
-   - `beginPage()` starts a new content stream; the caller is responsible
-     for pagination logic (see below).
-   - `save(path)` serializes every object (`Catalog`, `Pages`, two `Font`
-     objects, and one `Page`/content-stream object pair per page) into a
-     single PDF byte stream with a correct **cross-reference (`xref`)
-     table** and `trailer`, and writes it to disk. Everything is
-     uncompressed ASCII, which keeps the code simple and the output easy to
-     inspect/debug in a text editor.
-
-3. **Layout (`generatePdfReport` + the `layout` namespace)**
-   Column x-positions, margins, row height and font sizes are constants in
-   the `layout` namespace. The function first draws the `GoogleTest Report`
-   title, then walks the list of parsed tests, emitting one table row per
-   test:
-   - Test names longer than ~48 characters are wrapped onto multiple lines
-     (`wrapText`), and the row height grows accordingly.
-   - Row text (name, result, time) is vertically centered within the row
-     using `centerBaselineOffset`, which accounts for Helvetica's
-     cap-height/descent metrics so labels don't look top- or
-     bottom-heavy within their cell.
-   - Before drawing a row, it checks whether the row still fits above the
-     bottom margin; if not, it closes the table grid on the current page,
-     starts a new page, and redraws the header row.
-   - Table borders are drawn as a set of vertical lines (column boundaries)
-     and horizontal lines (row boundaries), collected as the rows are laid
-     out and flushed per page.
-   - After the last row, it prints the total-time line, the generation
-     timestamp (via `<chrono>`/`localtime_r`), and the optional comment,
-     spilling onto a new page if there isn't room.
-
-4. **CLI handling (`main`)**
-   See [Usage](#3-usage) below for the accepted argument forms. In short:
-   the input log file is required; an output PDF path and/or a trailing
-   comment are optional and disambiguated automatically.
-   
----
-
-## 2. Building, installing, uninstalling
-
-**Target platform:** Linux, Ubuntu 24.04 or later, `g++` with C++20 support.
-No third-party libraries are required — only the C++ standard library and
-`<filesystem>`.
-
-### Prerequisites
-
-```bash
-sudo apt update
-sudo apt install build-essential
+```
+           Test Name                  Test Result     Test Time
+---------------------------------  -------------  ----------
+MathTest.Addition                       OK              1 ms
+MathTest.Modulo                       Failed           27 ms
+Modes/ReaderTest.Kernel.../Pipe       Skipped           0 ms
+...
+**Total tests: 85 (75 OK, 10 Failed, 0 Skipped) | Total test suite time: 1945 ms (1.945 s)**
+Googletest Report Generated on: 2026-12-13 11:45:17 CET
+Comment: Nightly build #42
 ```
 
-(`build-essential` provides a recent `g++` and `make`.)
+## Contents
 
-### Makefile targets
+1. [How it works](#how-it-works)
+2. [Building, installing, uninstalling](#building-installing-uninstalling)
+3. [Usage](#usage)
+4. [Examples](#examples)
+5. [Exit codes](#exit-codes)
+6. [Project layout](#project-layout)
+7. [Limitations](#limitations)
 
-Run `make help` at any time to see this summary:
+## How it works
 
-| Target | Description |
+The program is a three-stage pipeline: **parse → lay out → serialize**.
+
+### 1. Parsing the log (`src/gtest_parser.*`)
+
+The log is scanned line by line with a small state machine. No regular expressions are used (the
+libstdc++ regex engine recurses on line length, and test output can contain very long lines).
+
+* ANSI color escapes (logs produced with `--gtest_color=yes`) and `\r` are removed first.
+* `[ RUN      ] Suite.Test` marks a test as *running*.
+* `[       OK ] Name (N ms)`, `[  FAILED  ] Name (N ms)` and `[  SKIPPED ] Name (N ms)` finish the
+  running test with the result `OK`, `Failed` or `Skipped` and the time `N ms`.
+* Only lines that carry a trailing `(N ms)` count as results. This is what keeps the summary lists
+  at the end of a run (`[  FAILED  ] Name`, `[  SKIPPED ] Name`, no timing) from being counted a
+  second time.
+* Value-parameterised failures, `[  FAILED  ] Foo/1, where GetParam() = 3 (2 ms)`, are recognised and
+  reported under the name `Foo/1`.
+* A test that started but never reported a result (crash, timeout, truncated log) is listed as
+  `Failed` with the time `N/A`.
+* Test output may contain anything, including text glued in front of a marker (a test that prints
+  without a final newline).
+* The suite's total time is taken from `[==========] N tests from M test suites ran. (T ms total)`.
+  With `--gtest_repeat` the totals of all iterations are added. If the log has no such line
+  (truncated log), the sum of the individual test times is used instead and the report says so.
+
+### 2. Laying out the report (`src/report.*`)
+
+* A4 pages, portrait or landscape (`--orientation`), 40 pt margins, Helvetica 10 pt.
+* The table has three columns: `Test Name` (flexible width), `Test Result` and `Test Time`.
+* The first row is the **header**; it is drawn again at the top of **every page** of a multi-page
+  document. Its text (bold) is centered both horizontally and vertically in each cell.
+* Each row holds the name, the result and the time, in that order. The result is drawn in green
+  (`OK`), red (`Failed`) or blue (`Skipped`).
+* Long test names are wrapped inside their cell (preferably after `.`, `/`, `_`, `:` or a space, or
+  hard-wrapped as a last resort). A row is never split across pages.
+* **All entries are vertically centered** in their cell: the text block of each cell is centered
+  using the font's cap-height/descender, so single-line cells (result, time) stay aligned with
+  multi-line names.
+* After the table come three lines, in this order:
+  1. `Total tests: <N> (<n> OK, <n> Failed, <n> Skipped) | Total test suite time: <T> ms (<S> s)`,
+     printed in **bold**;
+     the counts are those of the table rows, the time is the suite time reported by the log (the sum
+     of the test times if the log has no `ran. (N ms total)` line), and `<S>` is the same time in
+     seconds with three decimals;
+  2. `Googletest Report Generated on: <local date and time>`;
+  3. only if a comment was given, `Comment: <comment>` as the very last line.
+
+  If they do not fit under the table they continue on a new page. Long lines are wrapped.
+* Every page carries a `Page i of N` footer.
+
+### 3. Writing the PDF (`src/pdf.*`)
+
+The PDF is produced by a ~250-line writer with no third-party library. The file is a plain PDF
+**1.4** document (`%PDF-1.4` header): catalog, page tree, a document info dictionary, and per page
+one page object plus one uncompressed content stream, followed by a cross-reference table and
+trailer. Text uses the standard-14 fonts Helvetica and Helvetica-Bold with `WinAnsiEncoding`, so
+nothing has to be embedded; the width of every glyph is built in so that wrapping and alignment are
+exact. UTF-8 input names are converted to WinAnsi (Windows-1252); characters outside that set are
+shown as `?`.
+
+The tool version is a `constexpr` in `src/main.cpp` (`kVersion`).
+
+## Building, installing, uninstalling
+
+**Requirements:** Linux (Ubuntu 24.04 or later), GNU make, and a **C++26-capable compiler**:
+GCC 14 or newer (`-std=c++26`). Ubuntu 24.04's default `g++` is GCC 13, which predates C++26, so
+install GCC 14 once:
+
+```sh
+sudo apt install build-essential g++-14
+```
+
+The Makefile picks `g++-15`, then `g++-14`, then `g++` automatically, and stops with an explanatory
+message if the compiler found cannot do C++26. Use `make CXX=...` to choose another one.
+
+All build products (objects and the binary) go to `build/`.
+
+| Command | What it does |
 |---|---|
-| `make` / `make all` | Same as `make build`. |
-| `make build` | Compiles `main.cpp` into the `./gtest2pdf` binary. |
-| `make clean` | Removes the compiled binary (`./gtest2pdf`). |
-| `make install` | Installs the binary to `$(BINDIR)` (default `/usr/local/bin`, the standard location for locally-built binaries on Ubuntu). Requires `sudo` when installing to the default prefix. |
-| `make uninstall` | Removes the binary from `$(BINDIR)`. Requires `sudo` when uninstalling from the default prefix. |
-| `make help` | Prints the list of available targets and usage notes. |
+| `make` / `make all` | Builds `build/gtest2pdf`. |
+| `make strip` | Builds if necessary, then strips the symbols from `build/gtest2pdf` (smaller binary). |
+| `make clean` | Deletes the `build/` directory. |
+| `make install` | Installs the binary as `/usr/local/bin/gtest2pdf` (Ubuntu's default place for locally built programs). Use `sudo make install`. |
+| `make uninstall` | Removes the installed binary. Use `sudo make uninstall`. |
+| `make check` | Smoke test: converts every log in `samples/` in both orientations into `build/check/` and checks that the result is a PDF 1.4 file. |
+| `make help` | Prints the targets and variables. |
 
-Variables you can override:
-- `PREFIX` (default `/usr/local`) — install prefix; the binary goes to
-  `$(PREFIX)/bin`.
-- `DESTDIR` — staging root prepended to `PREFIX`, useful for packaging or
-  testing installs without touching the real system
-  (e.g. `make install DESTDIR=/tmp/stage`).
-- `CXXFLAGS` — compiler flags (default `-O2 -Wall -Wextra -Wpedantic`).
+Variables you can override on the command line:
 
-### Build
+| Variable | Default | Meaning |
+|---|---|---|
+| `PREFIX` | `/usr/local` | Installation prefix. |
+| `BINDIR` | `$(PREFIX)/bin` | Directory the binary is installed in. |
+| `DESTDIR` | *(empty)* | Staging root for packaging, e.g. `make install DESTDIR=/tmp/pkg`. |
+| `BUILD_DIR` | `build` | Output directory. |
+| `CXX` | newest `g++` found | C++ compiler. |
+| `CXXFLAGS` | `-O2` + warnings | Compiler flags. |
 
-```bash
-make
-```
-This produces a `gtest2pdf` executable in the current directory.
+Typical sessions:
 
-### Install (system-wide, default location `/usr/local/bin`)
-
-```bash
-sudo make install
-```
-
-Install to a custom prefix instead (no `sudo` needed if you own the
-directory):
-
-```bash
-make install PREFIX=$HOME/.local
-```
-
-### Uninstall
-
-```bash
+```sh
+make                       # build
+make strip                 # optional: shrink the binary
+sudo make install          # -> /usr/local/bin/gtest2pdf
 sudo make uninstall
-```
-or, matching whatever `PREFIX` you installed with:
-```bash
-make uninstall PREFIX=$HOME/.local
+
+make install PREFIX=$HOME/.local     # per-user install, no root needed -> ~/.local/bin/gtest2pdf
 ```
 
-### Clean build artifacts
-
-```bash
-make clean
-```
-
----
-
-## 3. Usage
+## Usage
 
 ```
-gtest2pdf <gtest_output_file> [output_pdf_file] [comment]
-gtest2pdf <gtest_output_file> [comment]
+gtest2pdf [--help] [--version] <input_log_file> [output_pdf_file]
+          [--orientation = {portrait | landscape}] [comment]
 ```
 
-- `<gtest_output_file>` — **required**. Path to a text file containing the
-  console output of a GoogleTest run.
-- `[output_pdf_file]` — **optional**. Where to write the PDF. Recognized
-  when the argument ends in `.pdf` (case-insensitive). If omitted, the
-  output path is derived from the input file name (its extension is
-  replaced with `.pdf`, or `.pdf` is appended if it has no extension).
-- `[comment]` — **optional**. A free-text string printed as the last line
-  of the report, after the "Googletest Report Generated on" line. If exactly one extra
-  argument is given and it does **not** look like a `.pdf` path, it's
-  treated as the comment.
+| Argument | Required | Description |
+|---|---|---|
+| `input_log_file` | yes | Text file with the console output of a GoogleTest run. |
+| `output_pdf_file` | no | PDF to create. If omitted, it is the input path with its extension replaced by `.pdf` (`run.log` → `run.pdf`, `run.v2.txt` → `run.v2.pdf`), or with `.pdf` appended if there is no extension (`run` → `run.pdf`). The file is created next to the input file. |
+| `--orientation` | no | `portrait` (default) or `landscape`. Accepted spellings: `--orientation=landscape`, `--orientation landscape` and `--orientation = landscape`. |
+| `comment` | no | Free text printed as the last line of the report, prefixed with `Comment: `. It is the one extra argument that does **not** look like a `.pdf` path. It must be one quoted string (`"..."` or `'...'`). |
+| `--help` | no | Prints the help text and exits. |
+| `--version` | no | Prints the version and exits. |
 
-Because there's no dedicated flag to separate the output path from the
-comment, `gtest2pdf` disambiguates by position and by whether an argument
-ends in `.pdf`:
+Details worth knowing:
 
-| Arguments given | Interpreted as |
-|---|---|
-| `input.log` | input only → output auto-named `input.pdf`, no comment |
-| `input.log foo.pdf` | input + output path (ends in `.pdf`) → no comment |
-| `input.log "some comment"` | input + comment (doesn't end in `.pdf`) → output auto-named |
-| `input.log out.pdf "some comment"` | input + output path + comment |
+* With a single extra argument, `foo.pdf` (any case) is taken as the output file, anything else as
+  the comment. With two extra arguments they are the output file and the comment, in that order.
+* The comment must be quoted so that the shell passes it as one argument; an unquoted multi-word
+  comment is rejected ("too many arguments"). If the quotes reach the program (because it was
+  started without a shell), one matching pair is removed.
+* A comment starting with `-` needs `--` in front of it: `gtest2pdf run.log -- "-3 flaky tests"`.
+* The program refuses to overwrite its own input file and fails if no GoogleTest results are found.
 
-### First, produce a GoogleTest log file
+## Examples
 
-```bash
-./my_test_binary > gtest.log
-# or, to also see it on screen while capturing it:
-./my_test_binary | tee gtest.log
-```
-
-### Examples
-
-**1. Simplest form — input only.** Output is auto-named `gtest.pdf`:
-```bash
+```sh
+# Simplest form: writes gtest.pdf next to gtest.log
 gtest2pdf gtest.log
-# PDF report written to: gtest.pdf
+
+# Explicit output file
+gtest2pdf gtest.log results/report.pdf
+
+# Landscape pages (all three spellings are equivalent)
+gtest2pdf gtest.log report.pdf --orientation landscape
+gtest2pdf gtest.log report.pdf --orientation=landscape
+gtest2pdf gtest.log report.pdf --orientation = landscape
+
+# A comment, with the output name derived from the input (-> gtest.pdf)
+gtest2pdf gtest.log "Release build, commit 3f2a9c1"
+
+# Everything together
+gtest2pdf gtest.log report.pdf --orientation landscape 'Nightly build #42'
+
+# In a CI job: run the tests, then render the log (even when tests failed)
+./my_tests 2>&1 | tee tests.log; gtest2pdf tests.log tests.pdf "$(git rev-parse --short HEAD)"
+
+# Help and version
+gtest2pdf --help
+gtest2pdf --version        # gtest2pdf 2.0.0
 ```
 
-**2. Input with a custom output path:**
-```bash
-gtest2pdf gtest.log reports/nightly_run.pdf
-# PDF report written to: reports/nightly_run.pdf
-```
+## Exit codes
 
-**3. Input with just a comment** (auto-named output — since `gtest.log`'s
-extension is replaced with `.pdf`, this writes `gtest.pdf`):
-```bash
-gtest2pdf gtest.log "Run on feature/new-parser branch"
-# PDF report written to: gtest.pdf
-```
+| Code | Meaning |
+|---|---|
+| 0 | Report written (or `--help` / `--version` printed). |
+| 1 | Runtime error: input missing or unreadable, no GoogleTest results in it, output not writable, output would overwrite the input. |
+| 2 | Command-line usage error. |
 
-**4. Input, explicit output path, and a comment:**
-```bash
-gtest2pdf gtest.log gtest.pdf "this is a comment for the google test run"
-# PDF report written to: gtest.pdf
-```
+The exit code does **not** reflect whether the tests passed; failed tests are simply reported in red.
 
-**5. Typical CI one-liner:**
-```bash
-./run_all_tests > /tmp/gtest.log 2>&1
-gtest2pdf /tmp/gtest.log "$CI_PROJECT_NAME" build/reports/test_report.pdf
-```
-(order between the output path and the comment doesn't matter for
-correctness of *which one is which* — `gtest2pdf` figures it out from the
-`.pdf` suffix — but the documented order above, `<output> <comment>`, is the
-one to use for clarity.)
-
-### Exit status
-
-- `0` on success (a PDF was written).
-- `1` if the arguments are invalid, or the input file can't be opened.
-- A warning (not an error) is printed to stderr, and an otherwise-valid PDF
-  with an empty table is still produced, if no recognizable GoogleTest
-  result lines are found in the input file.
-
-### Sample output
-
-Running `gtest2pdf` on a log containing a mix of passing and failing tests
-produces a report like this:
+## Project layout
 
 ```
-GoogleTest Report
-
-Test Name                             Test Result   Test Time
-MathTest.Addition                     OK             0 ms
-MathTest.Subtraction                  OK             1 ms
-MathTest.DivisionByZero               Failed         2 ms
-MathTest.Multiplication               OK             1 ms
-
-Total suite run time: 4 ms
-Googletest Report Generated on: 18-Jul-2026 17:44:47
-color check
+Makefile              build, strip, clean, install, uninstall, check, help
+README.md             this file
+src/main.cpp          command line handling, version, file I/O
+src/gtest_parser.*    log scanner
+src/report.*          table layout and pagination
+src/pdf.*             PDF 1.4 writer and Helvetica metrics
+samples/*.log         sample GoogleTest console logs (used by `make check`)
+build/                created by make: objects and the gtest2pdf binary
 ```
 
-— with `OK` rendered in green and `Failed` rendered in red in the actual
-PDF.
+## Limitations
+
+* Fonts are the PDF standard Helvetica pair, not embedded; the character set is WinAnsi
+  (Western European). Other characters in test names print as `?`.
+* Disabled tests (`DISABLED_`) are not run and are not named in a GoogleTest log, so they do not
+  appear in the table.
+* Only the plain console format is understood (not XML/JSON output).
+* Only Linux is supported (the code uses POSIX `localtime_r`).

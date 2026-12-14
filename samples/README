@@ -2,4 +2,5 @@ To test run:
 
 gtest2pdf gtest.log singlepage_test.pdf "single pagetest"
 gtest2pdf gtest-multipage-sample.log multipage-test.pdf "multipage pagination test"
+gtest2pdf gtest-multipage-and-skipped-sample.log multipage--and-skipped-test.pdf "multipage pagination and skipped tests"
 

@@ -1,0 +1,706 @@
+Running main() from /home/massimo/apps/installers/googletest-setup/googletest/googletest/src/gtest_main.cc
+[==========] Running 310 tests from 17 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from Language
+[ RUN      ] Language.TheTestsAreBuiltWithTheRequestedStandard
+[       OK ] Language.TheTestsAreBuiltWithTheRequestedStandard (0 ms)
+[----------] 1 test from Language (0 ms total)
+
+[----------] 3 tests from Version
+[ RUN      ] Version.MacrosAndStringAgree
+[       OK ] Version.MacrosAndStringAgree (0 ms)
+[ RUN      ] Version.IsSemanticVersion
+[       OK ] Version.IsSemanticVersion (0 ms)
+[ RUN      ] Version.VersionInfoIsStable
+[       OK ] Version.VersionInfoIsStable (0 ms)
+[----------] 3 tests from Version (0 ms total)
+
+[----------] 2 tests from Layout
+[ RUN      ] Layout.NumbersTheTestsRelyOn
+[       OK ] Layout.NumbersTheTestsRelyOn (0 ms)
+[ RUN      ] Layout.ColorCodes
+[       OK ] Layout.ColorCodes (0 ms)
+[----------] 2 tests from Layout (0 ms total)
+
+[----------] 20 tests from Settings
+[ RUN      ] Settings.DefaultStreamIsCout
+[       OK ] Settings.DefaultStreamIsCout (0 ms)
+[ RUN      ] Settings.DefaultMaxDumpSizeIsOneMiB
+[       OK ] Settings.DefaultMaxDumpSizeIsOneMiB (0 ms)
+[ RUN      ] Settings.SetMaxDumpSizeReturnsTheSizeInUse
+[       OK ] Settings.SetMaxDumpSizeReturnsTheSizeInUse (0 ms)
+[ RUN      ] Settings.ZeroIsTakenAsOne
+[       OK ] Settings.ZeroIsTakenAsOne (0 ms)
+[ RUN      ] Settings.TheLargestSizeLeavesRoomForTheOneByteLookAhead
+[       OK ] Settings.TheLargestSizeLeavesRoomForTheOneByteLookAhead (0 ms)
+[ RUN      ] Settings.SetColorModeReturnsTheModeInUse
+[       OK ] Settings.SetColorModeReturnsTheModeInUse (0 ms)
+[ RUN      ] Settings.AlwaysAndNeverDoNotLookAtTheStream
+[       OK ] Settings.AlwaysAndNeverDoNotLookAtTheStream (0 ms)
+[ RUN      ] Settings.AutoGivesPlainTextToStreamsThatAreNotTheStandardOnes
+[       OK ] Settings.AutoGivesPlainTextToStreamsThatAreNotTheStandardOnes (0 ms)
+[ RUN      ] Settings.ResetMemoryProbingRaisesTheReadMode
+[       OK ] Settings.ResetMemoryProbingRaisesTheReadMode (0 ms)
+[ RUN      ] Settings.DumpingWorksInTheDefaultMode
+[       OK ] Settings.DumpingWorksInTheDefaultMode (0 ms)
+[ RUN      ] Settings.CheckEndiannessSaysWhatThisMachineIs
+[       OK ] Settings.CheckEndiannessSaysWhatThisMachineIs (0 ms)
+[ RUN      ] Settings.CheckEndiannessIgnoresTheFormattingOfTheStream
+[       OK ] Settings.CheckEndiannessIgnoresTheFormattingOfTheStream (0 ms)
+[ RUN      ] Settings.CheckEndiannessFlushesTheStream
+[       OK ] Settings.CheckEndiannessFlushesTheStream (0 ms)
+[ RUN      ] Settings.CheckEndiannessOnAFailedStreamDoesNotCrash
+[       OK ] Settings.CheckEndiannessOnAFailedStreamDoesNotCrash (0 ms)
+[ RUN      ] Settings.ErrnoIsNotChangedByADump
+[       OK ] Settings.ErrnoIsNotChangedByADump (1 ms)
+[ RUN      ] Settings.ErrnoIsNotChangedByAStringDump
+[       OK ] Settings.ErrnoIsNotChangedByAStringDump (0 ms)
+[ RUN      ] Settings.ErrnoIsNotChangedByUseColor
+[       OK ] Settings.ErrnoIsNotChangedByUseColor (0 ms)
+[ RUN      ] Settings.TheFormattingStateOfTheStreamIsNotLookedAtNorChanged
+[       OK ] Settings.TheFormattingStateOfTheStreamIsNotLookedAtNorChanged (0 ms)
+[ RUN      ] Settings.TheNotesIgnoreTheFormattingOfTheStreamToo
+[       OK ] Settings.TheNotesIgnoreTheFormattingOfTheStreamToo (12 ms)
+[ RUN      ] Settings.NoFileDescriptorIsLeaked
+[       OK ] Settings.NoFileDescriptorIsLeaked (7425 ms)
+[----------] 20 tests from Settings (7440 ms total)
+
+[----------] 19 tests from TypeNames
+[ RUN      ] TypeNames.ArithmeticTypes
+[       OK ] TypeNames.ArithmeticTypes (0 ms)
+[ RUN      ] TypeNames.SpecialTypes
+[       OK ] TypeNames.SpecialTypes (0 ms)
+[ RUN      ] TypeNames.Qualifiers
+[       OK ] TypeNames.Qualifiers (0 ms)
+[ RUN      ] TypeNames.Pointers
+[       OK ] TypeNames.Pointers (0 ms)
+[ RUN      ] TypeNames.References
+[       OK ] TypeNames.References (0 ms)
+[ RUN      ] TypeNames.Arrays
+[       OK ] TypeNames.Arrays (0 ms)
+[ RUN      ] TypeNames.FunctionTypes
+[       OK ] TypeNames.FunctionTypes (0 ms)
+[ RUN      ] TypeNames.MemberPointers
+[       OK ] TypeNames.MemberPointers (0 ms)
+[ RUN      ] TypeNames.ClassesAndEnums
+[       OK ] TypeNames.ClassesAndEnums (0 ms)
+[ RUN      ] TypeNames.NamespacesAreKept
+[       OK ] TypeNames.NamespacesAreKept (0 ms)
+[ RUN      ] TypeNames.AnonymousNamespaceIsSpelledTheSameWayByBothCompilers
+[       OK ] TypeNames.AnonymousNamespaceIsSpelledTheSameWayByBothCompilers (0 ms)
+[ RUN      ] TypeNames.Templates
+[       OK ] TypeNames.Templates (0 ms)
+[ RUN      ] TypeNames.TheStandardLibraryHasNoInlineNamespaces
+[       OK ] TypeNames.TheStandardLibraryHasNoInlineNamespaces (0 ms)
+[ RUN      ] TypeNames.AliasesAreResolved
+[       OK ] TypeNames.AliasesAreResolved (0 ms)
+[ RUN      ] TypeNames.LocalTypesAndLambdasHaveANameThatDoesNotCrash
+[       OK ] TypeNames.LocalTypesAndLambdasHaveANameThatDoesNotCrash (0 ms)
+[ RUN      ] TypeNames.TheNameIsBuiltOnceAndKept
+[       OK ] TypeNames.TheNameIsBuiltOnceAndKept (0 ms)
+[ RUN      ] TypeNames.DifferentTypesHaveDifferentNames
+[       OK ] TypeNames.DifferentTypesHaveDifferentNames (0 ms)
+[ RUN      ] TypeNames.TypeNameIsAConstantExpression
+[       OK ] TypeNames.TypeNameIsAConstantExpression (0 ms)
+[ RUN      ] TypeNames.TypeNameIsTheNameAsTheCompilerSpellsIt
+[       OK ] TypeNames.TypeNameIsTheNameAsTheCompilerSpellsIt (0 ms)
+[----------] 19 tests from TypeNames (1 ms total)
+
+[----------] 15 tests from NormalizeTypeName
+[ RUN      ] NormalizeTypeName.EmptyAndTrivialText
+[       OK ] NormalizeTypeName.EmptyAndTrivialText (0 ms)
+[ RUN      ] NormalizeTypeName.AnonymousNamespace
+[       OK ] NormalizeTypeName.AnonymousNamespace (0 ms)
+[ RUN      ] NormalizeTypeName.InlineNamespacesOfTheStandardLibrary
+[       OK ] NormalizeTypeName.InlineNamespacesOfTheStandardLibrary (0 ms)
+[ RUN      ] NormalizeTypeName.InlineNamespaceSpellingsThatAreNotTheStandardOnesAreKept
+[       OK ] NormalizeTypeName.InlineNamespaceSpellingsThatAreNotTheStandardOnesAreKept (0 ms)
+[ RUN      ] NormalizeTypeName.SpaceBetweenClosingAngleBrackets
+[       OK ] NormalizeTypeName.SpaceBetweenClosingAngleBrackets (0 ms)
+[ RUN      ] NormalizeTypeName.IntegerTypesAsGccSpellsThem
+[       OK ] NormalizeTypeName.IntegerTypesAsGccSpellsThem (0 ms)
+[ RUN      ] NormalizeTypeName.IntegerSpellingsAreOnlyReplacedAsWholeWords
+[       OK ] NormalizeTypeName.IntegerSpellingsAreOnlyReplacedAsWholeWords (0 ms)
+[ RUN      ] NormalizeTypeName.SpacesAroundPointersAndReferences
+[       OK ] NormalizeTypeName.SpacesAroundPointersAndReferences (0 ms)
+[ RUN      ] NormalizeTypeName.SpaceBeforeTheBracketOfAnArray
+[       OK ] NormalizeTypeName.SpaceBeforeTheBracketOfAnArray (0 ms)
+[ RUN      ] NormalizeTypeName.ParametersOfFunctionTypes
+[       OK ] NormalizeTypeName.ParametersOfFunctionTypes (0 ms)
+[ RUN      ] NormalizeTypeName.DeclaratorsKeepTheirSpace
+[       OK ] NormalizeTypeName.DeclaratorsKeepTheirSpace (0 ms)
+[ RUN      ] NormalizeTypeName.ParenthesesThatAreNotBalancedDoNotCrash
+[       OK ] NormalizeTypeName.ParenthesesThatAreNotBalancedDoNotCrash (0 ms)
+[ RUN      ] NormalizeTypeName.TrailingAndLeadingSpecials
+[       OK ] NormalizeTypeName.TrailingAndLeadingSpecials (0 ms)
+[ RUN      ] NormalizeTypeName.IsIdempotent
+[       OK ] NormalizeTypeName.IsIdempotent (0 ms)
+[ RUN      ] NormalizeTypeName.LongTextIsHandled
+[       OK ] NormalizeTypeName.LongTextIsHandled (6 ms)
+[----------] 15 tests from NormalizeTypeName (7 ms total)
+
+[----------] 4 tests from NameHelpers
+[ RUN      ] NameHelpers.IsWordChar
+[       OK ] NameHelpers.IsWordChar (0 ms)
+[ RUN      ] NameHelpers.ReplaceWord
+[       OK ] NameHelpers.ReplaceWord (0 ms)
+[ RUN      ] NameHelpers.ReplaceAll
+[       OK ] NameHelpers.ReplaceAll (0 ms)
+[ RUN      ] NameHelpers.OpensDeclarator
+[       OK ] NameHelpers.OpensDeclarator (0 ms)
+[----------] 4 tests from NameHelpers (0 ms total)
+
+[----------] 16 tests from Sink
+[ RUN      ] Sink.WritesNothingUntilItIsFinished
+[       OK ] Sink.WritesNothingUntilItIsFinished (0 ms)
+[ RUN      ] Sink.EmptySink
+[       OK ] Sink.EmptySink (0 ms)
+[ RUN      ] Sink.PutOverloads
+[       OK ] Sink.PutOverloads (0 ms)
+[ RUN      ] Sink.Decimal
+[       OK ] Sink.Decimal (0 ms)
+[ RUN      ] Sink.ByteIsTwoUppercaseHexDigits
+[       OK ] Sink.ByteIsTwoUppercaseHexDigits (0 ms)
+[ RUN      ] Sink.HexPadsToTheDigitsAskedForButNeverCutsANumber
+[       OK ] Sink.HexPadsToTheDigitsAskedForButNeverCutsANumber (0 ms)
+[ RUN      ] Sink.FlushIfFullDoesNothingWhileTheBufferIsSmall
+[       OK ] Sink.FlushIfFullDoesNothingWhileTheBufferIsSmall (0 ms)
+[ RUN      ] Sink.FlushIfFullWritesWhenTheBufferIsBig
+[       OK ] Sink.FlushIfFullWritesWhenTheBufferIsBig (0 ms)
+[ RUN      ] Sink.JustBelowTheThresholdIsNotWritten
+[       OK ] Sink.JustBelowTheThresholdIsNotWritten (0 ms)
+[ RUN      ] Sink.ABigTextArrivesCompleteAndInOrder
+[       OK ] Sink.ABigTextArrivesCompleteAndInOrder (57 ms)
+[ RUN      ] Sink.TheStreamIsFlushedAtTheEnd
+[       OK ] Sink.TheStreamIsFlushedAtTheEnd (0 ms)
+[ RUN      ] Sink.AFailedStreamIsReported
+[       OK ] Sink.AFailedStreamIsReported (0 ms)
+[ RUN      ] Sink.AStreamThatFailsInTheMiddleIsReported
+[       OK ] Sink.AStreamThatFailsInTheMiddleIsReported (0 ms)
+[ RUN      ] Sink.AStreamWithExceptionsThrowsFromTheWriteAndTheSinkCanBeDestroyed
+[       OK ] Sink.AStreamWithExceptionsThrowsFromTheWriteAndTheSinkCanBeDestroyed (0 ms)
+[ RUN      ] Sink.TheFormattingOfTheStreamIsNotUsed
+[       OK ] Sink.TheFormattingOfTheStreamIsNotUsed (0 ms)
+[ RUN      ] Sink.ConstantsOfTheBuffer
+[       OK ] Sink.ConstantsOfTheBuffer (0 ms)
+[----------] 16 tests from Sink (59 ms total)
+
+[----------] 15 tests from ReaderModes
+[ RUN      ] ReaderModes.TheModeStaysWhenTheMemoryIsMerelyUnreadable
+[       OK ] ReaderModes.TheModeStaysWhenTheMemoryIsMerelyUnreadable (0 ms)
+[ RUN      ] ReaderModes.ThePipeModeStaysWhenTheMemoryIsMerelyUnreadable
+[       OK ] ReaderModes.ThePipeModeStaysWhenTheMemoryIsMerelyUnreadable (0 ms)
+[ RUN      ] ReaderModes.NoStaleBytesComeOutOfThePipeAfterAFailure
+[       OK ] ReaderModes.NoStaleBytesComeOutOfThePipeAfterAFailure (0 ms)
+[ RUN      ] ReaderModes.TwoReadersAreIndependent
+[       OK ] ReaderModes.TwoReadersAreIndependent (0 ms)
+[ RUN      ] ReaderModes.ReadsSurviveASignalThatInterruptsTheSystemCall
+[       OK ] ReaderModes.ReadsSurviveASignalThatInterruptsTheSystemCall (6 ms)
+[ RUN      ] ReaderModes.UncheckedReadsWhatIsThereDirectly
+[       OK ] ReaderModes.UncheckedReadsWhatIsThereDirectly (0 ms)
+[ RUN      ] ReaderModes.ReadersAreNotUncheckedByDefault
+[       OK ] ReaderModes.ReadersAreNotUncheckedByDefault (0 ms)
+[ RUN      ] ReaderModes.WhenProcessVmReadvIsForbiddenThePipeTakesOver
+[       OK ] ReaderModes.WhenProcessVmReadvIsForbiddenThePipeTakesOver (10 ms)
+[ RUN      ] ReaderModes.WhenProcessVmReadvDoesNotExistThePipeTakesOver
+[       OK ] ReaderModes.WhenProcessVmReadvDoesNotExistThePipeTakesOver (8 ms)
+[ RUN      ] ReaderModes.WhenProcessVmReadvReportsAccessDeniedThePipeTakesOver
+[       OK ] ReaderModes.WhenProcessVmReadvReportsAccessDeniedThePipeTakesOver (8 ms)
+[ RUN      ] ReaderModes.WhenNothingCanProbeTheMemoryItIsReadDirectly
+[       OK ] ReaderModes.WhenNothingCanProbeTheMemoryItIsReadDirectly (8 ms)
+[ RUN      ] ReaderModes.AFailureOfAnotherKindDoesNotLowerTheMode
+[       OK ] ReaderModes.AFailureOfAnotherKindDoesNotLowerTheMode (7 ms)
+[ RUN      ] ReaderModes.ResetMemoryProbingTriesTheBetterWayAgain
+[       OK ] ReaderModes.ResetMemoryProbingTriesTheBetterWayAgain (8 ms)
+[ RUN      ] ReaderModes.WithoutFileDescriptorsOnlyThatReaderIsUnchecked
+[       OK ] ReaderModes.WithoutFileDescriptorsOnlyThatReaderIsUnchecked (8 ms)
+[ RUN      ] ReaderModes.WithoutFileDescriptorsProcessVmReadvIsStillUsed
+[       OK ] ReaderModes.WithoutFileDescriptorsProcessVmReadvIsStillUsed (8 ms)
+[----------] 15 tests from ReaderModes (75 ms total)
+
+[----------] 48 tests from Dump
+[ RUN      ] Dump.ExactTextOfALineAlignedDump
+[       OK ] Dump.ExactTextOfALineAlignedDump (0 ms)
+[ RUN      ] Dump.ExactTextWithALabel
+[       OK ] Dump.ExactTextWithALabel (0 ms)
+[ RUN      ] Dump.TheRuleIsAsWideAsAFullLine
+[       OK ] Dump.TheRuleIsAsWideAsAFullLine (0 ms)
+[ RUN      ] Dump.EveryStartAndEverySizeAgainstTheReference
+[       OK ] Dump.EveryStartAndEverySizeAgainstTheReference (732 ms)
+[ RUN      ] Dump.EveryStartAgainstTheReferenceInTheOtherModes
+[       OK ] Dump.EveryStartAgainstTheReferenceInTheOtherModes (54 ms)
+[ RUN      ] Dump.OnlyTheRequestedBytesAreShown
+[       OK ] Dump.OnlyTheRequestedBytesAreShown (0 ms)
+[ RUN      ] Dump.TheDumpStartsAtTheAddressGiven
+[       OK ] Dump.TheDumpStartsAtTheAddressGiven (0 ms)
+[ RUN      ] Dump.OneByteIsOneByte
+[       OK ] Dump.OneByteIsOneByte (0 ms)
+[ RUN      ] Dump.AllByteValues
+[       OK ] Dump.AllByteValues (1 ms)
+[ RUN      ] Dump.ReturnsTrueWhenADumpWasWritten
+[       OK ] Dump.ReturnsTrueWhenADumpWasWritten (0 ms)
+[ RUN      ] Dump.TheLabelIsTakenAsItIs
+[       OK ] Dump.TheLabelIsTakenAsItIs (0 ms)
+[ RUN      ] Dump.AnEmptyLabelIsNotShown
+[       OK ] Dump.AnEmptyLabelIsNotShown (0 ms)
+[ RUN      ] Dump.ALabelWithAnEmbeddedNulIsShownWhole
+[       OK ] Dump.ALabelWithAnEmbeddedNulIsShownWhole (0 ms)
+[ RUN      ] Dump.NullPointer
+[       OK ] Dump.NullPointer (0 ms)
+[ RUN      ] Dump.NullPointerWinsOverZeroSize
+[       OK ] Dump.NullPointerWinsOverZeroSize (0 ms)
+[ RUN      ] Dump.ZeroSize
+[       OK ] Dump.ZeroSize (0 ms)
+[ RUN      ] Dump.ARangeThatGoesPastTheEndOfTheAddressSpace
+[       OK ] Dump.ARangeThatGoesPastTheEndOfTheAddressSpace (0 ms)
+[ RUN      ] Dump.AHugeSizeThatDoesFitInTheAddressSpaceIsCutAtTheLimit
+[       OK ] Dump.AHugeSizeThatDoesFitInTheAddressSpaceIsCutAtTheLimit (0 ms)
+[ RUN      ] Dump.TheLastByteOfTheAddressSpaceIsInsideTheRange
+[       OK ] Dump.TheLastByteOfTheAddressSpaceIsInsideTheRange (0 ms)
+[ RUN      ] Dump.ARangeThatEndsAtTheTopOfTheAddressSpaceIsDumpedWithoutWrapping
+[       OK ] Dump.ARangeThatEndsAtTheTopOfTheAddressSpaceIsDumpedWithoutWrapping (0 ms)
+[ RUN      ] Dump.ARangeAcrossTwoLinesAtTheTopOfTheAddressSpace
+[       OK ] Dump.ARangeAcrossTwoLinesAtTheTopOfTheAddressSpace (0 ms)
+[ RUN      ] Dump.ASizeAtTheLimitIsNotCut
+[       OK ] Dump.ASizeAtTheLimitIsNotCut (2 ms)
+[ RUN      ] Dump.ASizeOverTheLimitIsCutAndSaysSo
+[       OK ] Dump.ASizeOverTheLimitIsCutAndSaysSo (4 ms)
+[ RUN      ] Dump.ALimitOfOne
+[       OK ] Dump.ALimitOfOne (0 ms)
+[ RUN      ] Dump.TheLimitCountsFromTheStartNotFromTheLine
+[       OK ] Dump.TheLimitCountsFromTheStartNotFromTheLine (3 ms)
+[ RUN      ] Dump.ADefaultLimitCutsAWrongSize
+[       OK ] Dump.ADefaultLimitCutsAWrongSize (2373 ms)
+[ RUN      ] Dump.TheLimitCanBeRaised
+[       OK ] Dump.TheLimitCanBeRaised (22 ms)
+[ RUN      ] Dump.ABigDumpIsWrittenInPieces
+[       OK ] Dump.ABigDumpIsWrittenInPieces (752 ms)
+[ RUN      ] Dump.AnUnreadableRangeIsAllQuestionMarks
+[       OK ] Dump.AnUnreadableRangeIsAllQuestionMarks (0 ms)
+[ RUN      ] Dump.ARangeThatLeavesReadableMemoryShowsQuestionMarksFromThere
+[       OK ] Dump.ARangeThatLeavesReadableMemoryShowsQuestionMarksFromThere (11 ms)
+[ RUN      ] Dump.ARangeThatStartsInUnreadableMemoryAndEntersReadableMemory
+[       OK ] Dump.ARangeThatStartsInUnreadableMemoryAndEntersReadableMemory (0 ms)
+[ RUN      ] Dump.ARangeAcrossAnUnreadableHole
+[       OK ] Dump.ARangeAcrossAnUnreadableHole (30 ms)
+[ RUN      ] Dump.TheSecondPageOfAMappingThatWasUnmappedIsUnreadable
+[       OK ] Dump.TheSecondPageOfAMappingThatWasUnmappedIsUnreadable (0 ms)
+[ RUN      ] Dump.AFreedHeapBlockDoesNotCrashTheDump
+[       OK ] Dump.AFreedHeapBlockDoesNotCrashTheDump (0 ms)
+[ RUN      ] Dump.AWrongSizeOverAnObjectShowsWhatIsThereAndDoesNotCrash
+[       OK ] Dump.AWrongSizeOverAnObjectShowsWhatIsThereAndDoesNotCrash (2 ms)
+[ RUN      ] Dump.EveryModeGivesTheSameBytes
+[       OK ] Dump.EveryModeGivesTheSameBytes (40 ms)
+[ RUN      ] Dump.TheStreamIsFlushed
+[       OK ] Dump.TheStreamIsFlushed (0 ms)
+[ RUN      ] Dump.AFailedStreamGetsNothingAndTheCallReturnsFalse
+[       OK ] Dump.AFailedStreamGetsNothingAndTheCallReturnsFalse (1 ms)
+[ RUN      ] Dump.AStreamThatFailsInTheMiddleOfABigDump
+[       OK ] Dump.AStreamThatFailsInTheMiddleOfABigDump (32 ms)
+[ RUN      ] Dump.AStreamThatThrowsDoesNotLeakDescriptors
+[       OK ] Dump.AStreamThatThrowsDoesNotLeakDescriptors (470 ms)
+[ RUN      ] Dump.AStreamWithExceptionsEnabledThrowsAndLeaksNothing
+[       OK ] Dump.AStreamWithExceptionsEnabledThrowsAndLeaksNothing (94 ms)
+[ RUN      ] Dump.TwoDumpsInARowAreTwoCompleteDumps
+[       OK ] Dump.TwoDumpsInARowAreTwoCompleteDumps (0 ms)
+[ RUN      ] Dump.TheDefaultStreamIsStdCout
+[       OK ] Dump.TheDefaultStreamIsStdCout (0 ms)
+[ RUN      ] Dump.ColoursAreAddedWhenAsked
+[       OK ] Dump.ColoursAreAddedWhenAsked (2 ms)
+[ RUN      ] Dump.ColoursAreNotAddedWhenNotAsked
+[       OK ] Dump.ColoursAreNotAddedWhenNotAsked (0 ms)
+[ RUN      ] Dump.EveryLineEndsItsColour
+[       OK ] Dump.EveryLineEndsItsColour (0 ms)
+[ RUN      ] Dump.RandomRangesOverRandomMappings
+[       OK ] Dump.RandomRangesOverRandomMappings (4951 ms)
+[ RUN      ] Dump.RandomRangesAnywhereDoNotCrash
+[       OK ] Dump.RandomRangesAnywhereDoNotCrash (245 ms)
+[----------] 48 tests from Dump (9838 ms total)
+
+[----------] 30 tests from CString
+[ RUN      ] CString.TheLabelIsConstCharArrayWithTheLength
+[       OK ] CString.TheLabelIsConstCharArrayWithTheLength (0 ms)
+[ RUN      ] CString.TheTerminatorIsNotDumped
+[       OK ] CString.TheTerminatorIsNotDumped (0 ms)
+[ RUN      ] CString.OneCharacterIsLabelledConstChar
+[       OK ] CString.OneCharacterIsLabelledConstChar (0 ms)
+[ RUN      ] CString.TwoCharacters
+[       OK ] CString.TwoCharacters (0 ms)
+[ RUN      ] CString.AStringWithEveryNonZeroByte
+[       OK ] CString.AStringWithEveryNonZeroByte (1 ms)
+[ RUN      ] CString.TheSignOfACharDoesNotMatter
+[       OK ] CString.TheSignOfACharDoesNotMatter (0 ms)
+[ RUN      ] CString.ANullPointer
+[       OK ] CString.ANullPointer (0 ms)
+[ RUN      ] CString.AnEmptyString
+[       OK ] CString.AnEmptyString (0 ms)
+[ RUN      ] CString.AStringThatCannotBeRead
+[       OK ] CString.AStringThatCannotBeRead (0 ms)
+[ RUN      ] CString.TheNullPageAndTheTopOfTheAddressSpace
+[       OK ] CString.TheNullPageAndTheTopOfTheAddressSpace (0 ms)
+[ RUN      ] CString.EveryAlignmentAndLengthAgainstTheReference
+[       OK ] CString.EveryAlignmentAndLengthAgainstTheReference (165 ms)
+[ RUN      ] CString.AStringThatEndsExactlyAtTheEndOfAPage
+[       OK ] CString.AStringThatEndsExactlyAtTheEndOfAPage (0 ms)
+[ RUN      ] CString.AStringWhoseTerminatorIsTheLastByteOfReadableMemory
+[       OK ] CString.AStringWhoseTerminatorIsTheLastByteOfReadableMemory (0 ms)
+[ RUN      ] CString.AStringWithoutTerminatorStopsAtTheEndOfReadableMemory
+[       OK ] CString.AStringWithoutTerminatorStopsAtTheEndOfReadableMemory (0 ms)
+[ RUN      ] CString.OneReadableByteWithoutTerminatorIsOneByte
+[       OK ] CString.OneReadableByteWithoutTerminatorIsOneByte (0 ms)
+[ RUN      ] CString.AStringWithoutTerminatorAcrossManyPagesIsReadUpToTheLimit
+[       OK ] CString.AStringWithoutTerminatorAcrossManyPagesIsReadUpToTheLimit (117 ms)
+[ RUN      ] CString.TerminatorsAtEveryChunkBoundary
+[       OK ] CString.TerminatorsAtEveryChunkBoundary (587 ms)
+[ RUN      ] CString.AStringAtTheLimitIsNotCut
+[       OK ] CString.AStringAtTheLimitIsNotCut (0 ms)
+[ RUN      ] CString.AStringOneOverTheLimitIsCutAndSaysSo
+[       OK ] CString.AStringOneOverTheLimitIsCutAndSaysSo (0 ms)
+[ RUN      ] CString.AStringMuchLongerThanTheLimit
+[       OK ] CString.AStringMuchLongerThanTheLimit (0 ms)
+[ RUN      ] CString.ALimitOfOne
+[       OK ] CString.ALimitOfOne (0 ms)
+[ RUN      ] CString.TheLimitAtEveryLengthAroundIt
+[       OK ] CString.TheLimitAtEveryLengthAroundIt (120 ms)
+[ RUN      ] CString.ALimitAsLargeAsPossibleDoesNotOverflow
+[       OK ] CString.ALimitAsLargeAsPossibleDoesNotOverflow (0 ms)
+[ RUN      ] CString.TheLimitIsNotUsedByTheNextDumpOfAnotherKind
+[       OK ] CString.TheLimitIsNotUsedByTheNextDumpOfAnotherKind (0 ms)
+[ RUN      ] CString.EveryModeGivesTheSameDump
+[       OK ] CString.EveryModeGivesTheSameDump (1 ms)
+[ RUN      ] CString.UncheckedStopsAtTheTerminator
+[       OK ] CString.UncheckedStopsAtTheTerminator (0 ms)
+[ RUN      ] CString.ANoteThatBelongsToTheStringComesBeforeTheDump
+[       OK ] CString.ANoteThatBelongsToTheStringComesBeforeTheDump (0 ms)
+[ RUN      ] CString.TheNotesComeBeforeTheDumpAndAreFlushed
+[       OK ] CString.TheNotesComeBeforeTheDumpAndAreFlushed (0 ms)
+[ RUN      ] CString.ColoursInAStringDump
+[       OK ] CString.ColoursInAStringDump (0 ms)
+[ RUN      ] CString.RandomStringsOverRandomMappingsAgainstANaiveScan
+[       OK ] CString.RandomStringsOverRandomMappingsAgainstANaiveScan (1750 ms)
+[----------] 30 tests from CString (2750 ms total)
+
+[----------] 7 tests from Concepts
+[ RUN      ] Concepts.ObjectPointer
+[       OK ] Concepts.ObjectPointer (0 ms)
+[ RUN      ] Concepts.CharPointer
+[       OK ] Concepts.CharPointer (0 ms)
+[ RUN      ] Concepts.SizelessPointer
+[       OK ] Concepts.SizelessPointer (0 ms)
+[ RUN      ] Concepts.EveryPointerIsExactlyOneKind
+[       OK ] Concepts.EveryPointerIsExactlyOneKind (0 ms)
+[ RUN      ] Concepts.SmartPointer
+[       OK ] Concepts.SmartPointer (0 ms)
+[ RUN      ] Concepts.ValueDumpable
+[       OK ] Concepts.ValueDumpable (0 ms)
+[ RUN      ] Concepts.ContiguousContainer
+[       OK ] Concepts.ContiguousContainer (0 ms)
+[----------] 7 tests from Concepts (0 ms total)
+
+[----------] 68 tests from Dispatch
+[ RUN      ] Dispatch.PointerToAnIntDumpsTheInt
+[       OK ] Dispatch.PointerToAnIntDumpsTheInt (0 ms)
+[ RUN      ] Dispatch.PointerToStructures
+[       OK ] Dispatch.PointerToStructures (5 ms)
+[ RUN      ] Dispatch.PointerToAnEnumAndABool
+[       OK ] Dispatch.PointerToAnEnumAndABool (0 ms)
+[ RUN      ] Dispatch.PointerToAPolymorphicBaseDumpsTheBaseOnly
+[       OK ] Dispatch.PointerToAPolymorphicBaseDumpsTheBaseOnly (0 ms)
+[ RUN      ] Dispatch.PointerToAPointerDumpsThePointer
+[       OK ] Dispatch.PointerToAPointerDumpsThePointer (0 ms)
+[ RUN      ] Dispatch.PointerToAnArray
+[       OK ] Dispatch.PointerToAnArray (0 ms)
+[ RUN      ] Dispatch.PointerToAPointerToAFunction
+[       OK ] Dispatch.PointerToAPointerToAFunction (0 ms)
+[ RUN      ] Dispatch.ConstAndVolatilePointers
+[       OK ] Dispatch.ConstAndVolatilePointers (0 ms)
+[ RUN      ] Dispatch.TemporaryAndNamedPointersAreTheSame
+[       OK ] Dispatch.TemporaryAndNamedPointersAreTheSame (0 ms)
+[ RUN      ] Dispatch.ANullObjectPointerSaysSo
+[       OK ] Dispatch.ANullObjectPointerSaysSo (0 ms)
+[ RUN      ] Dispatch.AWildPointerDoesNotCrash
+[       OK ] Dispatch.AWildPointerDoesNotCrash (0 ms)
+[ RUN      ] Dispatch.ADanglingPointerDoesNotCrash
+[       OK ] Dispatch.ADanglingPointerDoesNotCrash (0 ms)
+[ RUN      ] Dispatch.ARawPointerToAnObjectWithADeletedAddressOperator
+[       OK ] Dispatch.ARawPointerToAnObjectWithADeletedAddressOperator (0 ms)
+[ RUN      ] Dispatch.CharPointersDumpTheString
+[       OK ] Dispatch.CharPointersDumpTheString (0 ms)
+[ RUN      ] Dispatch.AStringLiteralIsAnArrayDumpedWhole
+[       OK ] Dispatch.AStringLiteralIsAnArrayDumpedWhole (0 ms)
+[ RUN      ] Dispatch.ACharArrayVariableIsDumpedWhole
+[       OK ] Dispatch.ACharArrayVariableIsDumpedWhole (0 ms)
+[ RUN      ] Dispatch.ASingleCharIsDumpedByValue
+[       OK ] Dispatch.ASingleCharIsDumpedByValue (0 ms)
+[ RUN      ] Dispatch.UniquePointerDumpsTheObjectItOwns
+[       OK ] Dispatch.UniquePointerDumpsTheObjectItOwns (0 ms)
+[ RUN      ] Dispatch.SharedPointerDumpsTheObjectItOwns
+[       OK ] Dispatch.SharedPointerDumpsTheObjectItOwns (0 ms)
+[ RUN      ] Dispatch.AnEmptySmartPointerSaysNullPointer
+[       OK ] Dispatch.AnEmptySmartPointerSaysNullPointer (0 ms)
+[ RUN      ] Dispatch.UniquePointerWithACustomDeleter
+[       OK ] Dispatch.UniquePointerWithACustomDeleter (0 ms)
+[ RUN      ] Dispatch.SmartPointerToChar
+[       OK ] Dispatch.SmartPointerToChar (0 ms)
+[ RUN      ] Dispatch.SmartPointerToAnObjectWithABase
+[       OK ] Dispatch.SmartPointerToAnObjectWithABase (0 ms)
+[ RUN      ] Dispatch.TheOwnedObjectIsNotTheSmartPointer
+[       OK ] Dispatch.TheOwnedObjectIsNotTheSmartPointer (0 ms)
+[ RUN      ] Dispatch.ScalarsByValue
+[       OK ] Dispatch.ScalarsByValue (0 ms)
+[ RUN      ] Dispatch.TheDumpOfAVariableIsTheDumpOfItsAddress
+[       OK ] Dispatch.TheDumpOfAVariableIsTheDumpOfItsAddress (0 ms)
+[ RUN      ] Dispatch.TheAddressDumpedIsTheAddressOfTheVariableAndNotOfACopy
+[       OK ] Dispatch.TheAddressDumpedIsTheAddressOfTheVariableAndNotOfACopy (0 ms)
+[ RUN      ] Dispatch.ConstAndVolatileVariables
+[       OK ] Dispatch.ConstAndVolatileVariables (0 ms)
+[ RUN      ] Dispatch.TemporariesAreDumped
+[       OK ] Dispatch.TemporariesAreDumped (0 ms)
+[ RUN      ] Dispatch.ArraysByValue
+[       OK ] Dispatch.ArraysByValue (0 ms)
+[ RUN      ] Dispatch.StdArrayIsDumpedByValueNotAsAContainer
+[       OK ] Dispatch.StdArrayIsDumpedByValueNotAsAContainer (0 ms)
+[ RUN      ] Dispatch.MemberPointersAndSimilar
+[       OK ] Dispatch.MemberPointersAndSimilar (0 ms)
+[ RUN      ] Dispatch.StdFunctionAndOtherOpaqueObjects
+[       OK ] Dispatch.StdFunctionAndOtherOpaqueObjects (0 ms)
+[ RUN      ] Dispatch.ObjectsWithPaddingShowTheirBytes
+[       OK ] Dispatch.ObjectsWithPaddingShowTheirBytes (0 ms)
+[ RUN      ] Dispatch.BitFields
+[       OK ] Dispatch.BitFields (0 ms)
+[ RUN      ] Dispatch.ObjectsOfEveryAlignment
+[       OK ] Dispatch.ObjectsOfEveryAlignment (1 ms)
+[ RUN      ] Dispatch.EmptyClassIsOneByte
+[       OK ] Dispatch.EmptyClassIsOneByte (0 ms)
+[ RUN      ] Dispatch.VectorDumpsItsElements
+[       OK ] Dispatch.VectorDumpsItsElements (0 ms)
+[ RUN      ] Dispatch.AVectorOfOneElement
+[       OK ] Dispatch.AVectorOfOneElement (0 ms)
+[ RUN      ] Dispatch.AnEmptyVectorIsZeroSizeAndNotANullPointer
+[       OK ] Dispatch.AnEmptyVectorIsZeroSizeAndNotANullPointer (0 ms)
+[ RUN      ] Dispatch.StringDumpsItsCharactersWithoutTheTerminator
+[       OK ] Dispatch.StringDumpsItsCharactersWithoutTheTerminator (0 ms)
+[ RUN      ] Dispatch.ShortAndLongStrings
+[       OK ] Dispatch.ShortAndLongStrings (2 ms)
+[ RUN      ] Dispatch.StringsWithEmbeddedZeros
+[       OK ] Dispatch.StringsWithEmbeddedZeros (0 ms)
+[ RUN      ] Dispatch.WideAndUtf8Strings
+[       OK ] Dispatch.WideAndUtf8Strings (0 ms)
+[ RUN      ] Dispatch.StringViewDumpsTheViewedCharacters
+[       OK ] Dispatch.StringViewDumpsTheViewedCharacters (0 ms)
+[ RUN      ] Dispatch.SpanDumpsItsElements
+[       OK ] Dispatch.SpanDumpsItsElements (0 ms)
+[ RUN      ] Dispatch.ContainersOfStructures
+[       OK ] Dispatch.ContainersOfStructures (0 ms)
+[ RUN      ] Dispatch.ByteContainers
+[       OK ] Dispatch.ByteContainers (0 ms)
+[ RUN      ] Dispatch.ConstAndTemporaryContainers
+[       OK ] Dispatch.ConstAndTemporaryContainers (0 ms)
+[ RUN      ] Dispatch.ContainersThatAreNotContiguousAreDumpedAsObjects
+[       OK ] Dispatch.ContainersThatAreNotContiguousAreDumpedAsObjects (1 ms)
+[ RUN      ] Dispatch.ACustomContiguousContainer
+[       OK ] Dispatch.ACustomContiguousContainer (0 ms)
+[ RUN      ] Dispatch.AContainerWhoseDataIsNullButWhoseSizeIsNot
+[       OK ] Dispatch.AContainerWhoseDataIsNullButWhoseSizeIsNot (0 ms)
+[ RUN      ] Dispatch.AContainerWhoseSizeIsHuge
+[       OK ] Dispatch.AContainerWhoseSizeIsHuge (0 ms)
+[ RUN      ] Dispatch.TheLimitAppliesToContainers
+[       OK ] Dispatch.TheLimitAppliesToContainers (0 ms)
+[ RUN      ] Dispatch.ExactSizeIsLabelledWithTheType
+[       OK ] Dispatch.ExactSizeIsLabelledWithTheType (0 ms)
+[ RUN      ] Dispatch.AMultipleOfTheSizeIsLabelledWithTheNumberOfElements
+[       OK ] Dispatch.AMultipleOfTheSizeIsLabelledWithTheNumberOfElements (1 ms)
+[ RUN      ] Dispatch.ASizeThatIsNotAMultipleHasNoLabel
+[       OK ] Dispatch.ASizeThatIsNotAMultipleHasNoLabel (0 ms)
+[ RUN      ] Dispatch.ZeroSizeAndNullPointerWithATypedPointer
+[       OK ] Dispatch.ZeroSizeAndNullPointerWithATypedPointer (0 ms)
+[ RUN      ] Dispatch.SizelessPointersGetTheirNameOnly
+[       OK ] Dispatch.SizelessPointersGetTheirNameOnly (0 ms)
+[ RUN      ] Dispatch.BytePointersWithASizeAreLabelledLikeAnyOtherType
+[       OK ] Dispatch.BytePointersWithASizeAreLabelledLikeAnyOtherType (0 ms)
+[ RUN      ] Dispatch.AFunctionPointerWithASize
+[       OK ] Dispatch.AFunctionPointerWithASize (0 ms)
+[ RUN      ] Dispatch.AnIncompletePointerWithASize
+[       OK ] Dispatch.AnIncompletePointerWithASize (0 ms)
+[ RUN      ] Dispatch.PointerToVolatileWithASize
+[       OK ] Dispatch.PointerToVolatileWithASize (0 ms)
+[ RUN      ] Dispatch.PointerToAnArrayTypeWithASize
+[       OK ] Dispatch.PointerToAnArrayTypeWithASize (0 ms)
+[ RUN      ] Dispatch.ThePointerSizeFormIsAnExactSizeForAnObjectToo
+[       OK ] Dispatch.ThePointerSizeFormIsAnExactSizeForAnObjectToo (0 ms)
+[ RUN      ] Dispatch.TheBasicFormTakesALabel
+[       OK ] Dispatch.TheBasicFormTakesALabel (0 ms)
+[ RUN      ] Dispatch.ReturnValues
+[       OK ] Dispatch.ReturnValues (0 ms)
+[ RUN      ] Dispatch.TheStreamArgumentIsOptionalEverywhere
+[       OK ] Dispatch.TheStreamArgumentIsOptionalEverywhere (0 ms)
+[----------] 68 tests from Dispatch (26 ms total)
+
+[----------] 14 tests from Color
+[ RUN      ] Color.TerminalsWithACleanEnvironmentGetColours
+[       OK ] Color.TerminalsWithACleanEnvironmentGetColours (13 ms)
+[ RUN      ] Color.OnlyTheStreamThatIsATerminalGetsColours
+[       OK ] Color.OnlyTheStreamThatIsATerminalGetsColours (36 ms)
+[ RUN      ] Color.NoColorSetToAnythingButEmptyTurnsThemOff
+[       OK ] Color.NoColorSetToAnythingButEmptyTurnsThemOff (48 ms)
+[ RUN      ] Color.NoColorEmptyOrUnsetDoesNotMatter
+[       OK ] Color.NoColorEmptyOrUnsetDoesNotMatter (24 ms)
+[ RUN      ] Color.ADumbTerminalGetsNoColours
+[       OK ] Color.ADumbTerminalGetsNoColours (12 ms)
+[ RUN      ] Color.OtherTermValuesAndNoTermGetColours
+[       OK ] Color.OtherTermValuesAndNoTermGetColours (59 ms)
+[ RUN      ] Color.AlwaysAndNeverIgnoreTheTerminal
+[       OK ] Color.AlwaysAndNeverIgnoreTheTerminal (24 ms)
+[ RUN      ] Color.AStandardStreamWhoseBufferWasReplacedIsNotATerminal
+[       OK ] Color.AStandardStreamWhoseBufferWasReplacedIsNotATerminal (12 ms)
+[ RUN      ] Color.EachStandardStreamIsLookedAtOnItsOwn
+[       OK ] Color.EachStandardStreamIsLookedAtOnItsOwn (12 ms)
+[ RUN      ] Color.AnotherStreamOnTheTerminalIsNotColoured
+[       OK ] Color.AnotherStreamOnTheTerminalIsNotColoured (12 ms)
+[ RUN      ] Color.TheAnswerIsKeptUntilSetColorModeIsCalled
+[       OK ] Color.TheAnswerIsKeptUntilSetColorModeIsCalled (12 ms)
+[ RUN      ] Color.TheTerminalIsAskedAboutAtTheFirstUseOfEachStream
+[       OK ] Color.TheTerminalIsAskedAboutAtTheFirstUseOfEachStream (12 ms)
+[ RUN      ] Color.ADumpToATerminalIsColouredAndToAPipeIsNot
+[       OK ] Color.ADumpToATerminalIsColouredAndToAPipeIsNot (25 ms)
+[ RUN      ] Color.ADumpToCerrIsColouredWhenCerrIsATerminal
+[       OK ] Color.ADumpToCerrIsColouredWhenCerrIsATerminal (12 ms)
+[----------] 14 tests from Color (320 ms total)
+
+[----------] 3 tests from Odr
+[ RUN      ] Odr.TheIncompleteTypeGetsItsNameOnly
+[       OK ] Odr.TheIncompleteTypeGetsItsNameOnly (0 ms)
+[ RUN      ] Odr.TheCompleteTypeGetsItsSize
+[       OK ] Odr.TheCompleteTypeGetsItsSize (0 ms)
+[ RUN      ] Odr.TheOrderOfTheCallsDoesNotMatter
+[       OK ] Odr.TheOrderOfTheCallsDoesNotMatter (0 ms)
+[----------] 3 tests from Odr (1 ms total)
+
+[----------] 3 tests from Lifetime
+[ RUN      ] Lifetime.DumpsFromStaticConstructorsAndDestructorsWork
+[       OK ] Lifetime.DumpsFromStaticConstructorsAndDestructorsWork (16 ms)
+[ RUN      ] Lifetime.ThePipeIsNotATerminalSoThereAreNoColours
+[       OK ] Lifetime.ThePipeIsNotATerminalSoThereAreNoColours (14 ms)
+[ RUN      ] Lifetime.TheOrderIsConstructorsMainDestructors
+[       OK ] Lifetime.TheOrderIsConstructorsMainDestructors (14 ms)
+[----------] 3 tests from Lifetime (45 ms total)
+
+[----------] 42 tests from Modes/ReaderTest
+[ RUN      ] Modes/ReaderTest.ReadsEveryByteOfAnObject/ProcessVm
+[       OK ] Modes/ReaderTest.ReadsEveryByteOfAnObject/ProcessVm (0 ms)
+[ RUN      ] Modes/ReaderTest.ReadsEveryByteOfAnObject/Pipe
+[       OK ] Modes/ReaderTest.ReadsEveryByteOfAnObject/Pipe (0 ms)
+[ RUN      ] Modes/ReaderTest.ReadsEveryByteOfAnObject/Unchecked
+[       OK ] Modes/ReaderTest.ReadsEveryByteOfAnObject/Unchecked (0 ms)
+[ RUN      ] Modes/ReaderTest.ReadsInAnyOrder/ProcessVm
+[       OK ] Modes/ReaderTest.ReadsInAnyOrder/ProcessVm (0 ms)
+[ RUN      ] Modes/ReaderTest.ReadsInAnyOrder/Pipe
+[       OK ] Modes/ReaderTest.ReadsInAnyOrder/Pipe (0 ms)
+[ RUN      ] Modes/ReaderTest.ReadsInAnyOrder/Unchecked
+[       OK ] Modes/ReaderTest.ReadsInAnyOrder/Unchecked (0 ms)
+[ RUN      ] Modes/ReaderTest.ReadsAcrossPagesAndTheEdgesOfTheRange/ProcessVm
+[       OK ] Modes/ReaderTest.ReadsAcrossPagesAndTheEdgesOfTheRange/ProcessVm (23 ms)
+[ RUN      ] Modes/ReaderTest.ReadsAcrossPagesAndTheEdgesOfTheRange/Pipe
+[       OK ] Modes/ReaderTest.ReadsAcrossPagesAndTheEdgesOfTheRange/Pipe (23 ms)
+[ RUN      ] Modes/ReaderTest.ReadsAcrossPagesAndTheEdgesOfTheRange/Unchecked
+[       OK ] Modes/ReaderTest.ReadsAcrossPagesAndTheEdgesOfTheRange/Unchecked (22 ms)
+[ RUN      ] Modes/ReaderTest.MemoryThatCannotBeReadIsNotReturned/ProcessVm
+[       OK ] Modes/ReaderTest.MemoryThatCannotBeReadIsNotReturned/ProcessVm (0 ms)
+[ RUN      ] Modes/ReaderTest.MemoryThatCannotBeReadIsNotReturned/Pipe
+[       OK ] Modes/ReaderTest.MemoryThatCannotBeReadIsNotReturned/Pipe (0 ms)
+[ RUN      ] Modes/ReaderTest.MemoryThatCannotBeReadIsNotReturned/Unchecked
+/home/massimo/projects/git/memory-dumper/tests/test_reader.cpp:71: Skipped
+the unchecked mode cannot tell
+
+[  SKIPPED ] Modes/ReaderTest.MemoryThatCannotBeReadIsNotReturned/Unchecked (0 ms)
+[ RUN      ] Modes/ReaderTest.AReaderThatMetAnUnreadablePageCanReadTheNextOne/ProcessVm
+[       OK ] Modes/ReaderTest.AReaderThatMetAnUnreadablePageCanReadTheNextOne/ProcessVm (0 ms)
+[ RUN      ] Modes/ReaderTest.AReaderThatMetAnUnreadablePageCanReadTheNextOne/Pipe
+[       OK ] Modes/ReaderTest.AReaderThatMetAnUnreadablePageCanReadTheNextOne/Pipe (0 ms)
+[ RUN      ] Modes/ReaderTest.AReaderThatMetAnUnreadablePageCanReadTheNextOne/Unchecked
+/home/massimo/projects/git/memory-dumper/tests/test_reader.cpp:89: Skipped
+
+
+[  SKIPPED ] Modes/ReaderTest.AReaderThatMetAnUnreadablePageCanReadTheNextOne/Unchecked (0 ms)
+[ RUN      ] Modes/ReaderTest.ARangeThatEndsAtTheEdgeOfReadableMemoryIsReadWithoutTouchingWhatFollows/ProcessVm
+[       OK ] Modes/ReaderTest.ARangeThatEndsAtTheEdgeOfReadableMemoryIsReadWithoutTouchingWhatFollows/ProcessVm (0 ms)
+[ RUN      ] Modes/ReaderTest.ARangeThatEndsAtTheEdgeOfReadableMemoryIsReadWithoutTouchingWhatFollows/Pipe
+[       OK ] Modes/ReaderTest.ARangeThatEndsAtTheEdgeOfReadableMemoryIsReadWithoutTouchingWhatFollows/Pipe (0 ms)
+[ RUN      ] Modes/ReaderTest.ARangeThatEndsAtTheEdgeOfReadableMemoryIsReadWithoutTouchingWhatFollows/Unchecked
+[       OK ] Modes/ReaderTest.ARangeThatEndsAtTheEdgeOfReadableMemoryIsReadWithoutTouchingWhatFollows/Unchecked (0 ms)
+[ RUN      ] Modes/ReaderTest.TheRangeIsWhatIsAskedForAndNotTheWholePage/ProcessVm
+[       OK ] Modes/ReaderTest.TheRangeIsWhatIsAskedForAndNotTheWholePage/ProcessVm (0 ms)
+[ RUN      ] Modes/ReaderTest.TheRangeIsWhatIsAskedForAndNotTheWholePage/Pipe
+[       OK ] Modes/ReaderTest.TheRangeIsWhatIsAskedForAndNotTheWholePage/Pipe (0 ms)
+[ RUN      ] Modes/ReaderTest.TheRangeIsWhatIsAskedForAndNotTheWholePage/Unchecked
+/home/massimo/projects/git/memory-dumper/tests/test_reader.cpp:109: Skipped
+
+
+[  SKIPPED ] Modes/ReaderTest.TheRangeIsWhatIsAskedForAndNotTheWholePage/Unchecked (0 ms)
+[ RUN      ] Modes/ReaderTest.ALengthOfZeroOrAHugeOneIsAccepted/ProcessVm
+[       OK ] Modes/ReaderTest.ALengthOfZeroOrAHugeOneIsAccepted/ProcessVm (0 ms)
+[ RUN      ] Modes/ReaderTest.ALengthOfZeroOrAHugeOneIsAccepted/Pipe
+[       OK ] Modes/ReaderTest.ALengthOfZeroOrAHugeOneIsAccepted/Pipe (0 ms)
+[ RUN      ] Modes/ReaderTest.ALengthOfZeroOrAHugeOneIsAccepted/Unchecked
+/home/massimo/projects/git/memory-dumper/tests/test_reader.cpp:121: Skipped
+
+
+[  SKIPPED ] Modes/ReaderTest.ALengthOfZeroOrAHugeOneIsAccepted/Unchecked (0 ms)
+[ RUN      ] Modes/ReaderTest.TheTopOfTheAddressSpaceCannotBeReadAndDoesNotWrap/ProcessVm
+[       OK ] Modes/ReaderTest.TheTopOfTheAddressSpaceCannotBeReadAndDoesNotWrap/ProcessVm (0 ms)
+[ RUN      ] Modes/ReaderTest.TheTopOfTheAddressSpaceCannotBeReadAndDoesNotWrap/Pipe
+[       OK ] Modes/ReaderTest.TheTopOfTheAddressSpaceCannotBeReadAndDoesNotWrap/Pipe (0 ms)
+[ RUN      ] Modes/ReaderTest.TheTopOfTheAddressSpaceCannotBeReadAndDoesNotWrap/Unchecked
+/home/massimo/projects/git/memory-dumper/tests/test_reader.cpp:134: Skipped
+
+
+[  SKIPPED ] Modes/ReaderTest.TheTopOfTheAddressSpaceCannotBeReadAndDoesNotWrap/Unchecked (0 ms)
+[ RUN      ] Modes/ReaderTest.KernelAddressesCannotBeRead/ProcessVm
+[       OK ] Modes/ReaderTest.KernelAddressesCannotBeRead/ProcessVm (0 ms)
+[ RUN      ] Modes/ReaderTest.KernelAddressesCannotBeRead/Pipe
+[       OK ] Modes/ReaderTest.KernelAddressesCannotBeRead/Pipe (0 ms)
+[ RUN      ] Modes/ReaderTest.KernelAddressesCannotBeRead/Unchecked
+/home/massimo/projects/git/memory-dumper/tests/test_reader.cpp:153: Skipped
+
+
+[  SKIPPED ] Modes/ReaderTest.KernelAddressesCannotBeRead/Unchecked (0 ms)
+[ RUN      ] Modes/ReaderTest.BlockReturnsTheBytesUpToTheEndOfTheChunk/ProcessVm
+[       OK ] Modes/ReaderTest.BlockReturnsTheBytesUpToTheEndOfTheChunk/ProcessVm (0 ms)
+[ RUN      ] Modes/ReaderTest.BlockReturnsTheBytesUpToTheEndOfTheChunk/Pipe
+[       OK ] Modes/ReaderTest.BlockReturnsTheBytesUpToTheEndOfTheChunk/Pipe (0 ms)
+[ RUN      ] Modes/ReaderTest.BlockReturnsTheBytesUpToTheEndOfTheChunk/Unchecked
+[       OK ] Modes/ReaderTest.BlockReturnsTheBytesUpToTheEndOfTheChunk/Unchecked (0 ms)
+[ RUN      ] Modes/ReaderTest.BlocksCoverTheWholeRangeWithoutGapsOrOverlaps/ProcessVm
+[       OK ] Modes/ReaderTest.BlocksCoverTheWholeRangeWithoutGapsOrOverlaps/ProcessVm (1 ms)
+[ RUN      ] Modes/ReaderTest.BlocksCoverTheWholeRangeWithoutGapsOrOverlaps/Pipe
+[       OK ] Modes/ReaderTest.BlocksCoverTheWholeRangeWithoutGapsOrOverlaps/Pipe (1 ms)
+[ RUN      ] Modes/ReaderTest.BlocksCoverTheWholeRangeWithoutGapsOrOverlaps/Unchecked
+[       OK ] Modes/ReaderTest.BlocksCoverTheWholeRangeWithoutGapsOrOverlaps/Unchecked (1 ms)
+[ RUN      ] Modes/ReaderTest.BlockOfAnUnreadablePageIsNothing/ProcessVm
+[       OK ] Modes/ReaderTest.BlockOfAnUnreadablePageIsNothing/ProcessVm (0 ms)
+[ RUN      ] Modes/ReaderTest.BlockOfAnUnreadablePageIsNothing/Pipe
+[       OK ] Modes/ReaderTest.BlockOfAnUnreadablePageIsNothing/Pipe (0 ms)
+[ RUN      ] Modes/ReaderTest.BlockOfAnUnreadablePageIsNothing/Unchecked
+/home/massimo/projects/git/memory-dumper/tests/test_reader.cpp:197: Skipped
+
+
+[  SKIPPED ] Modes/ReaderTest.BlockOfAnUnreadablePageIsNothing/Unchecked (0 ms)
+[ RUN      ] Modes/ReaderTest.AChunkNeverGoesOutsideTheRangeEvenWhenTheRestOfThePageIsReadable/ProcessVm
+[       OK ] Modes/ReaderTest.AChunkNeverGoesOutsideTheRangeEvenWhenTheRestOfThePageIsReadable/ProcessVm (0 ms)
+[ RUN      ] Modes/ReaderTest.AChunkNeverGoesOutsideTheRangeEvenWhenTheRestOfThePageIsReadable/Pipe
+[       OK ] Modes/ReaderTest.AChunkNeverGoesOutsideTheRangeEvenWhenTheRestOfThePageIsReadable/Pipe (0 ms)
+[ RUN      ] Modes/ReaderTest.AChunkNeverGoesOutsideTheRangeEvenWhenTheRestOfThePageIsReadable/Unchecked
+[       OK ] Modes/ReaderTest.AChunkNeverGoesOutsideTheRangeEvenWhenTheRestOfThePageIsReadable/Unchecked (0 ms)
+[----------] 42 tests from Modes/ReaderTest (78 ms total)
+
+[----------] Global test environment tear-down
+[==========] 310 tests from 17 test suites ran. (20647 ms total)
+[  PASSED  ] 303 tests.
+[  SKIPPED ] 7 tests, listed below:
+[  SKIPPED ] Modes/ReaderTest.MemoryThatCannotBeReadIsNotReturned/Unchecked
+[  SKIPPED ] Modes/ReaderTest.AReaderThatMetAnUnreadablePageCanReadTheNextOne/Unchecked
+[  SKIPPED ] Modes/ReaderTest.TheRangeIsWhatIsAskedForAndNotTheWholePage/Unchecked
+[  SKIPPED ] Modes/ReaderTest.ALengthOfZeroOrAHugeOneIsAccepted/Unchecked
+[  SKIPPED ] Modes/ReaderTest.TheTopOfTheAddressSpaceCannotBeReadAndDoesNotWrap/Unchecked
+[  SKIPPED ] Modes/ReaderTest.KernelAddressesCannotBeRead/Unchecked
+[  SKIPPED ] Modes/ReaderTest.BlockOfAnUnreadablePageIsNothing/Unchecked
