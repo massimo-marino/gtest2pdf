@@ -1,30 +1,37 @@
-// gtest_parser.hpp - extracts per-test results from a GoogleTest console log.
 #pragma once
 
-#include <iosfwd>
-#include <optional>
+#include <cstddef>
+#include <istream>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace gtest2pdf {
 
-enum class Result { Ok, Failed, Skipped };
-
-struct TestEntry {
-    std::string name;                           // e.g. "Suite.Case" or "Inst/Suite.Case/3"
-    Result result{Result::Failed};
-    std::optional<unsigned long long> time_ms;  // empty when the log has no timing for it
+enum class TestStatus {
+    Ok,
+    Failed,
+    Skipped,
 };
 
-struct ParsedLog {
-    std::vector<TestEntry> tests;                       // in the order they ran
-    std::optional<unsigned long long> reported_total_ms;  // from the "[==========] ... ran." line(s)
-
-    // Sum of the individual test times (used when the log has no summary line).
-    [[nodiscard]] unsigned long long sum_of_test_times_ms() const;
+struct TestCaseResult {
+    std::string name;
+    TestStatus status = TestStatus::Ok;
+    long long duration_ms = 0;
+    std::string time_display;
 };
 
-// Scans a GoogleTest console log (colored or plain) line by line.
-[[nodiscard]] ParsedLog parse_log(std::istream& in);
+struct TestSuiteReport {
+    std::vector<TestCaseResult> tests;
+    std::size_t ok_count = 0;
+    std::size_t failed_count = 0;
+    std::size_t skipped_count = 0;
+    long long total_suite_time_ms = 0;
+    bool has_suite_total_time = false;
+};
+
+[[nodiscard]] std::string strip_ansi_escapes(std::string_view input);
+[[nodiscard]] TestSuiteReport parse_gtest_log(std::istream& input);
+[[nodiscard]] TestSuiteReport parse_gtest_log_string(std::string_view text);
 
 }  // namespace gtest2pdf
